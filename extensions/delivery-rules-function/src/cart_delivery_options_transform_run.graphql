@@ -1,0 +1,28 @@
+query CartDeliveryOptionsTransformRunInput {
+  cart {
+    cost {
+      totalAmount {
+        amount
+      }
+    }
+    deliveryGroups {
+      id
+      deliveryAddress {
+        countryCode
+        provinceCode
+      }
+      deliveryOptions {
+        handle
+        title
+      }
+    }
+  }
+  deliveryCustomization {
+    metafield(namespace: "$app:delivery-rules-function", key: "function-configuration") {
+      value
+    }
+    legacyMetafield: metafield(namespace: "$app", key: "shipping_rules") {
+      value
+    }
+  }
+}

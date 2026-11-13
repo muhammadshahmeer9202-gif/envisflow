@@ -1,0 +1,29 @@
+query CartPaymentMethodsTransformRunInput {
+  cart {
+    billingAddress {
+      countryCode
+    }
+    cost {
+      totalAmount {
+        amount
+      }
+    }
+    deliveryGroups {
+      deliveryAddress {
+        countryCode
+      }
+    }
+  }
+  paymentMethods {
+    id
+    name
+  }
+  paymentCustomization {
+    metafield(namespace: "$app:payment-rules-function", key: "function-configuration") {
+      value
+    }
+    legacyMetafield: metafield(namespace: "$app", key: "payment_rules") {
+      value
+    }
+  }
+}

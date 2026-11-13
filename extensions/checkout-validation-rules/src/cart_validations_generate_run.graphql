@@ -1,0 +1,32 @@
+query CartValidationsGenerateRunInput {
+  validation {
+    metafield(namespace: "$app:checkout-validation-rules", key: "function-configuration") {
+      value
+    }
+  }
+  shop {
+    metafield(namespace: "$app:checkout-validation-rules", key: "function-configuration") {
+      value
+    }
+  }
+  cart {
+    cost {
+      totalAmount {
+        amount
+      }
+      subtotalAmount {
+        amount
+      }
+    }
+    deliveryGroups {
+      deliveryAddress {
+        address1
+        address2
+        countryCode
+      }
+    }
+    billingAddress {
+      countryCode
+    }
+  }
+}

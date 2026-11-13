@@ -1,0 +1,46 @@
+{
+  "payload": {
+    "export": "cart-payment-methods-transform-run",
+    "target": "cart.payment-methods.transform.run",
+    "input": {
+      "cart": {
+        "cost": {
+          "totalAmount": {
+            "amount": "6000.00"
+          }
+        },
+        "deliveryGroups": [
+          {
+            "deliveryAddress": {
+              "countryCode": "PK"
+            }
+          }
+        ]
+      },
+      "paymentMethods": [
+        {
+          "id": "gid://shopify/PaymentCustomizationPaymentMethod/1",
+          "name": "Cash on Delivery"
+        },
+        {
+          "id": "gid://shopify/PaymentCustomizationPaymentMethod/2",
+          "name": "Credit Card"
+        }
+      ],
+      "paymentCustomization": {
+        "metafield": {
+          "value": "[{\"id\":1,\"priority\":1,\"conditions\":[{\"field\":\"cart_total\",\"operator\":\"greater_than\",\"value\":\"5000\"}],\"actions\":[{\"actionType\":\"hide\",\"actionValue\":\"Cash on Delivery\"}]}]"
+        }
+      }
+    },
+    "output": {
+      "operations": [
+        {
+          "paymentMethodHide": {
+            "paymentMethodId": "gid://shopify/PaymentCustomizationPaymentMethod/1"
+          }
+        }
+      ]
+    }
+  }
+}

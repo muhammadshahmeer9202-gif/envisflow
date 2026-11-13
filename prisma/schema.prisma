@@ -1,0 +1,116 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Note that some adapters may set a maximum length for the String type by default, please ensure your strings are long
+// enough when changing adapters.
+// See https://www.prisma.io/docs/orm/reference/prisma-schema-reference#string for more information
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Session {
+  id                  String    @id
+  shop                String
+  state               String
+  isOnline            Boolean   @default(false)
+  scope               String?
+  expires             DateTime?
+  accessToken         String
+  userId              BigInt?
+  firstName           String?
+  lastName            String?
+  email               String?
+  accountOwner        Boolean   @default(false)
+  locale              String?
+  collaborator        Boolean?  @default(false)
+  emailVerified       Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+model Shop {
+  id        Int      @id @default(autoincrement())
+  shop      String   @unique
+  name      String?
+  plan      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Cached GID of the PaymentCustomization instance created for this shop's
+  // payment-rules-function, so we don't create a duplicate one on every sync.
+  paymentCustomizationId String?
+  deliveryCustomizationId String?
+
+  rules Rule[]
+}
+
+model Rule {
+  id       Int     @id @default(autoincrement())
+  shopId   Int
+  name     String
+  type     String
+  status   Boolean @default(true)
+  priority Int     @default(1)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  shop       Shop         @relation(fields: [shopId], references: [id])
+  conditions Condition[]
+  actions    RuleAction[]
+
+  @@index([shopId])
+  @@index([shopId, type])
+}
+
+model Condition {
+  id       Int    @id @default(autoincrement())
+  ruleId   Int
+  field    String
+  operator String
+  value    String
+
+  rule Rule @relation(fields: [ruleId], references: [id], onDelete: Cascade)
+
+  @@index([ruleId])
+}
+
+model RuleAction {
+  id          Int    @id @default(autoincrement())
+  ruleId      Int
+  actionType  String
+  actionValue String
+
+  rule Rule @relation(fields: [ruleId], references: [id], onDelete: Cascade)
+
+  @@index([ruleId])
+}
+
+
+model CheckoutRule {
+  id          Int      @id @default(autoincrement())
+  shop        String
+  name        String
+  priority    Int      @default(1)
+  status      Boolean  @default(true)
+  message     String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model ShippingRule {
+  id          Int      @id @default(autoincrement())
+  shop        String
+  name        String
+  rateType    String   // e.g., "flat", "percentage", "free"
+  rateValue   Float    @default(0.0)
+  priority    Int      @default(1)
+  status      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

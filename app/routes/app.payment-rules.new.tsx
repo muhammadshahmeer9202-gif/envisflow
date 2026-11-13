@@ -10,11 +10,10 @@ import {
 } from "../models/payment.server";
 import PaymentRuleForm from "../components/PaymentRuleForm";
 
-const CUSTOMIZATION_TITLE = "PayFlow Payment Rules";
+const CUSTOMIZATION_TITLE = "Envisflow Payment Rules";
 const METAFIELD_NAMESPACE = "$app:payment-rules-function";
 const METAFIELD_KEY = "function-configuration";
 
-// Local sync helper (No external import error)
 async function syncPaymentRulesLocal(admin: any, shop: string) {
   try {
     const shopRecord = await prisma.shop.findUnique({ where: { shop } });
@@ -37,11 +36,67 @@ async function syncPaymentRulesLocal(admin: any, shop: string) {
       );
       const listJson = await listRes.json();
       const existing = listJson?.data?.paymentCustomizations?.nodes?.find(
-        (n: any) => n.title === CUSTOMIZATION_TITLE || n.title?.toLowerCase().includes("payflow")
+        (n: any) =>
+          n.title === CUSTOMIZATION_TITLE ||
+          n.title?.toLowerCase().includes("envisflow") ||
+          n.title?.toLowerCase().includes("payflow")
       );
 
       if (existing?.id) {
         customizationId = existing.id;
+      } else {
+        const funcRes = await admin.graphql(
+          `#graphql
+          query GetPaymentFunctionId {
+            shopifyFunctions(first: 25) {
+              nodes {
+                id
+                apiType
+                title
+              }
+            }
+          }
+          `
+        );
+        const funcJson = await funcRes.json();
+        const funcNode = funcJson?.data?.shopifyFunctions?.nodes?.find(
+          (f: any) =>
+            f.apiType?.includes("payment") ||
+            f.title?.toLowerCase().includes("payment")
+        );
+
+        if (funcNode?.id) {
+          const createRes = await admin.graphql(
+            `#graphql
+            mutation CreatePaymentCustomization($input: PaymentCustomizationInput!) {
+              paymentCustomizationCreate(paymentCustomization: $input) {
+                paymentCustomization {
+                  id
+                }
+                userErrors {
+                  field
+                  message
+                }
+              }
+            }
+            `,
+            {
+              variables: {
+                input: {
+                  functionId: funcNode.id,
+                  title: CUSTOMIZATION_TITLE,
+                  enabled: true,
+                },
+              },
+            }
+          );
+          const createJson = await createRes.json();
+          customizationId =
+            createJson?.data?.paymentCustomizationCreate?.paymentCustomization?.id;
+        }
+      }
+
+      if (customizationId) {
         await prisma.shop.update({
           where: { id: shopRecord.id },
           data: { paymentCustomizationId: customizationId },

@@ -17,11 +17,13 @@ export const action = async ({ request }: ActionFunctionArgs) => {
       return new Response("OK", { status: 200 });
 
     case "SHOP_REDACT":
-      // Delete store rules & records if merchant uninstalls and requests redaction
-      console.log(`[GDPR] Shop redact request received for ${shop}`);
-      await prisma.checkoutRule.deleteMany({ where: { shop } });
-      await prisma.shippingRule.deleteMany({ where: { shop } });
-      return new Response("OK", { status: 200 });
+    console.log(`[GDPR] Shop redact request received for ${shop}`);
+    await prisma.checkoutRule.deleteMany({ where: { shop } });
+    await prisma.shippingRule.deleteMany({ where: { shop } });
+    await prisma.rule.deleteMany({ where: { shop: { shop } } });
+    await prisma.shop.deleteMany({ where: { shop } });
+    await prisma.session.deleteMany({ where: { shop } });
+    return new Response("OK", { status: 200 });
 
     default:
       return new Response("Unhandled webhook topic", { status: 200 });

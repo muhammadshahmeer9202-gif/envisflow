@@ -62,6 +62,7 @@ export async function action({ request }: ActionFunctionArgs) {
   const { admin, session } = await authenticate.admin(request);
   const formData = await request.formData();
   const selectedPlan = String(formData.get("plan") || "Starter");
+  const isTest = process.env.SHOPIFY_BILLING_TEST === "true";
 
   // 1. FREE PLAN
   if (selectedPlan === "Starter") {
@@ -84,11 +85,11 @@ export async function action({ request }: ActionFunctionArgs) {
   try {
     const response = await admin.graphql(
       `#graphql
-      mutation CreateAppSubscription($name: String!, $returnUrl: URL!, $amount: Decimal!) {
+      mutation CreateAppSubscription($name: String!, $returnUrl: URL!, $amount: Decimal!, $test: Boolean!) {
         appSubscriptionCreate(
           name: $name
           returnUrl: $returnUrl
-          test: true
+          test: $test
           lineItems: [
             {
               plan: {
@@ -113,9 +114,10 @@ export async function action({ request }: ActionFunctionArgs) {
     `,
       {
         variables: {
-          name: `PayFlow ${selectedPlan} Plan`,
+          name: `Envisflow ${selectedPlan} Plan`,
           returnUrl,
           amount,
+          test: isTest,
         },
       }
     );
@@ -123,14 +125,12 @@ export async function action({ request }: ActionFunctionArgs) {
     const json = await response.json();
     const result = json?.data?.appSubscriptionCreate;
 
-    // A) Agar app public distribute ho chuki hai toh Shopify Billing Screen khulegi
     if (result?.confirmationUrl) {
       return { confirmationUrl: result.confirmationUrl };
     }
 
-    // B) Agar development store hai aur public distribution nahi hai (Smart Dev Fallback)
     const errorMsg = result?.userErrors?.[0]?.message || "";
-    if (errorMsg.includes("public distribution") || errorMsg.includes("Billing API")) {
+    if (isTest && (errorMsg.includes("public distribution") || errorMsg.includes("Billing API"))) {
       await prisma.shop.update({
         where: { shop: session.shop },
         data: { plan: selectedPlan },
@@ -139,22 +139,24 @@ export async function action({ request }: ActionFunctionArgs) {
       return {
         success: true,
         isDevMode: true,
-        message: `[Dev Mode Activated] Shopify requires Public Distribution for live credit card charges. Plan simulated as ${selectedPlan} for testing!`,
+        message: `[Test Mode] Plan simulated as ${selectedPlan} for dev store testing.`,
       };
     }
 
     return { error: errorMsg || "Failed to initiate billing." };
   } catch (err: any) {
-    // Fallback for dev testing
-    await prisma.shop.update({
-      where: { shop: session.shop },
-      data: { plan: selectedPlan },
-    });
-    return {
-      success: true,
-      isDevMode: true,
-      message: `Plan updated to ${selectedPlan} in test mode.`,
-    };
+    if (isTest) {
+      await prisma.shop.update({
+        where: { shop: session.shop },
+        data: { plan: selectedPlan },
+      });
+      return {
+        success: true,
+        isDevMode: true,
+        message: `Plan updated to ${selectedPlan} in test mode.`,
+      };
+    }
+    return { error: "Unable to connect to Shopify Billing. Please try again." };
   }
 }
 
@@ -194,7 +196,7 @@ export default function Billing() {
       period: "per month",
       description: "Unlimited checkout protection and automation rules.",
       features: [
-        "Unlimited Payment Rules (COD Hide/Reorder)",
+        "Unlimited Payment Rules (COD Hide/Reorder/Rename)",
         "Unlimited Shipping Customization Rules",
         "Unlimited Checkout Validation Rules ($5,000+ Cap)",
         "Real-Time Protection Logs",
@@ -231,6 +233,13 @@ export default function Billing() {
         </p>
       </header>
 
+      {/* Error Banner */}
+      {actionData?.error && (
+        <div style={{ background: "#ffebe6", color: "#d82c0d", padding: "14px 20px", borderRadius: "8px", marginBottom: "28px", textAlign: "center", fontWeight: "600", fontSize: "14px" }}>
+          ✕ {actionData.error}
+        </div>
+      )}
+
       {/* Success / Dev Mode Banner */}
       {actionData?.success && (
         <div style={{ background: "#e3f1df", color: "#007f5f", padding: "14px 20px", borderRadius: "8px", marginBottom: "28px", textAlign: "center", fontWeight: "600", fontSize: "14px" }}>
@@ -240,7 +249,7 @@ export default function Billing() {
 
       {justApproved && (
         <div style={{ background: "#e3f1df", color: "#007f5f", padding: "14px 20px", borderRadius: "8px", marginBottom: "28px", textAlign: "center", fontWeight: "600", fontSize: "14px" }}>
-          🎉 Payment approved! Your {currentPlan} Plan is now officially active via Shopify Billing.
+          Payment approved! Your {currentPlan} Plan is now officially active via Shopify Billing.
         </div>
       )}
 

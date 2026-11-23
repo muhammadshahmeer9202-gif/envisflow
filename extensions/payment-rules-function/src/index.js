@@ -5,27 +5,16 @@
  * @typedef {import("../generated/api").CartPaymentMethodsTransformRunResult} CartPaymentMethodsTransformRunResult
  */
 
-/**
- * @type {CartPaymentMethodsTransformRunResult}
- */
 const NO_CHANGES = {
   operations: [],
 };
 
-/**
- * @param {string} methodName
- * @param {string} targetValue
- * @returns {boolean}
- */
 function isPaymentMethodMatch(methodName, targetValue) {
   const m = String(methodName || "").toLowerCase().trim();
   const t = String(targetValue || "").toLowerCase().trim();
 
   if (!m || !t) return false;
-
-  if (m === t || m.includes(t) || t.includes(m)) {
-    return true;
-  }
+  if (m === t || m.includes(t) || t.includes(m)) return true;
 
   const mClean = m.replace(/[^a-z0-9]/g, "");
   const tClean = t.replace(/[^a-z0-9]/g, "");
@@ -33,12 +22,7 @@ function isPaymentMethodMatch(methodName, targetValue) {
     return true;
   }
 
-  const codAliases = [
-    "cod",
-    "cash on delivery",
-    "cash_on_delivery",
-    "cashondelivery",
-  ];
+  const codAliases = ["cod", "cash on delivery", "cash_on_delivery", "cashondelivery"];
   const isTargetCod =
     codAliases.some((alias) => t === alias || t.includes(alias)) ||
     (t.includes("cash") && t.includes("delivery"));
@@ -49,11 +33,32 @@ function isPaymentMethodMatch(methodName, targetValue) {
   return isTargetCod && isMethodCod;
 }
 
-/**
- * @param {{ field: string, operator: string, value: string }} condition
- * @param {{ cartTotal: number, country: string | null, selectedShippingMethod: string | null }} context
- * @returns {boolean}
- */
+function compareNumber(actual, op, target) {
+  switch (op) {
+    case "greater_than":
+    case "is greater than":
+    case ">":
+      return actual > target;
+    case "greater_than_or_equal_to":
+    case ">=":
+      return actual >= target;
+    case "less_than":
+    case "is less than":
+    case "<":
+      return actual < target;
+    case "less_than_or_equal_to":
+    case "<=":
+      return actual <= target;
+    case "is":
+    case "equal_to":
+    case "equals":
+    case "=":
+      return Math.abs(actual - target) < 0.001;
+    default:
+      return false;
+  }
+}
+
 function evaluateCondition(condition, context) {
   const field = String(condition.field || "").toLowerCase().trim();
   const op = String(condition.operator || "").toLowerCase().trim();
@@ -63,40 +68,23 @@ function evaluateCondition(condition, context) {
   if (field === "cart_total" || field === "cart total") {
     const target = Number.parseFloat(value);
     if (Number.isNaN(target)) return false;
-
-    switch (op) {
-      case "greater_than":
-      case "is greater than":
-      case ">":
-        return context.cartTotal > target;
-      case "greater_than_or_equal_to":
-      case ">=":
-        return context.cartTotal >= target;
-      case "less_than":
-      case "is less than":
-      case "<":
-        return context.cartTotal < target;
-      case "less_than_or_equal_to":
-      case "<=":
-        return context.cartTotal <= target;
-      case "is":
-      case "equal_to":
-      case "equals":
-      case "=":
-        return Math.abs(context.cartTotal - target) < 0.001;
-      default:
-        return false;
-    }
+    return compareNumber(context.cartTotal, op, target);
   }
 
-  // 2. Shipping / Billing Country
+  // 2. Cart Item Quantity
+  if (field === "cart_quantity" || field === "cart quantity") {
+    const target = Number.parseFloat(value);
+    if (Number.isNaN(target)) return false;
+    return compareNumber(context.cartQuantity, op, target);
+  }
+
+  // 3. Shipping / Billing Country
   if (
     field === "country" ||
     field === "shipping_country" ||
     field === "shipping country"
   ) {
     if (!context.country) return false;
-
     const currentCountry = String(context.country).toUpperCase().trim();
     const targetCountries = value
       .toUpperCase()
@@ -126,14 +114,13 @@ function evaluateCondition(condition, context) {
     }
   }
 
-  // 3. Shipping Method Name
+  // 4. Shipping Method Name
   if (
     field === "shipping_method" ||
     field === "shipping_method_name" ||
     field === "shipping method name"
   ) {
     if (!context.selectedShippingMethod) return false;
-
     const currentShipping = String(context.selectedShippingMethod).toLowerCase().trim();
     const targetList = value
       .split(",")
@@ -171,6 +158,35 @@ function evaluateCondition(condition, context) {
 }
 
 /**
+ * Evaluates conditionGroups (OR between groups, AND inside each group),
+ * or falls back to flat conditions (AND) for legacy rules.
+ */
+function evaluateRule(rule, context) {
+  if (Array.isArray(rule.conditionGroups) && rule.conditionGroups.length > 0) {
+    return rule.conditionGroups.some(
+      (group) =>
+        Array.isArray(group) &&
+        group.length > 0 &&
+        group.every((c) => evaluateCondition(c, context))
+    );
+  }
+
+  const conditions = rule.conditions ?? [];
+  if (conditions.length === 0) return true;
+
+  // Support groupIndex on flat conditions if present
+  const groupsMap = new Map();
+  for (const c of conditions) {
+    const g = c.groupIndex ?? 0;
+    if (!groupsMap.has(g)) groupsMap.set(g, []);
+    groupsMap.get(g).push(c);
+  }
+  return Array.from(groupsMap.values()).some((group) =>
+    group.every((c) => evaluateCondition(c, context))
+  );
+}
+
+/**
  * @param {CartPaymentMethodsTransformRunInput} input
  * @returns {CartPaymentMethodsTransformRunResult}
  */
@@ -180,9 +196,7 @@ export function cartPaymentMethodsTransformRun(input) {
     input?.paymentCustomization?.legacyMetafield?.value ??
     "[]";
 
-  /** @type {Array<{ id: number, priority: number, conditions: Array<{field: string, operator: string, value: string}>, actions: Array<{actionType: string, actionValue: string, customTitle?: string}> }>} */
   let rules = [];
-
   try {
     const parsed = JSON.parse(rawConfig);
     rules = Array.isArray(parsed) ? parsed : [];
@@ -191,12 +205,10 @@ export function cartPaymentMethodsTransformRun(input) {
   }
 
   if (rules.length === 0) return NO_CHANGES;
-
   rules.sort((a, b) => (a.priority || 1) - (b.priority || 1));
 
-  const cartTotal = Number.parseFloat(
-    input?.cart?.cost?.totalAmount?.amount ?? "0.0"
-  );
+  const cartTotal = Number.parseFloat(input?.cart?.cost?.totalAmount?.amount ?? "0.0");
+  const cartQuantity = Number(input?.cart?.totalQuantity ?? 0);
 
   const country =
     input?.cart?.deliveryGroups?.find((group) => group.deliveryAddress?.countryCode)
@@ -208,21 +220,14 @@ export function cartPaymentMethodsTransformRun(input) {
     input?.cart?.deliveryGroups?.find((group) => group.selectedDeliveryOption?.title)
       ?.selectedDeliveryOption?.title ?? null;
 
-  const context = { cartTotal, country, selectedShippingMethod };
+  const context = { cartTotal, cartQuantity, country, selectedShippingMethod };
   const paymentMethods = input?.paymentMethods ?? [];
 
-  /** @type {import("../generated/api").Operation[]} */
   const operations = [];
-  /** @type {Set<string>} */
   const hiddenMethodIds = new Set();
 
   for (const rule of rules) {
-    const conditions = rule.conditions ?? [];
-    const matches = conditions.every((condition) =>
-      evaluateCondition(condition, context)
-    );
-
-    if (!matches) continue;
+    if (!evaluateRule(rule, context)) continue;
 
     for (const action of rule.actions ?? []) {
       const actionType = action.actionType;
@@ -233,7 +238,7 @@ export function cartPaymentMethodsTransformRun(input) {
       if (rawTarget.includes(":::")) {
         const parts = rawTarget.split(":::");
         targetVal = parts[0].trim();
-        if (!newName) newName = parts[1].trim();
+        if (!newName) newName = parts.slice(1).join(":::").trim();
       }
 
       const matchingMethods = paymentMethods.filter((m) =>
@@ -244,28 +249,12 @@ export function cartPaymentMethodsTransformRun(input) {
         if (actionType === "hide") {
           if (!hiddenMethodIds.has(method.id)) {
             hiddenMethodIds.add(method.id);
-            operations.push({
-              paymentMethodHide: {
-                paymentMethodId: method.id,
-              },
-            });
+            operations.push({ paymentMethodHide: { paymentMethodId: method.id } });
           }
-        } else if (actionType === "rename") {
-          if (newName) {
-            operations.push({
-              paymentMethodRename: {
-                paymentMethodId: method.id,
-                name: newName,
-              },
-            });
-          }
+        } else if (actionType === "rename" && newName) {
+          operations.push({ paymentMethodRename: { paymentMethodId: method.id, name: newName } });
         } else if (actionType === "move_first") {
-          operations.push({
-            paymentMethodMove: {
-              paymentMethodId: method.id,
-              index: 0,
-            },
-          });
+          operations.push({ paymentMethodMove: { paymentMethodId: method.id, index: 0 } });
         } else if (actionType === "move_last") {
           operations.push({
             paymentMethodMove: {

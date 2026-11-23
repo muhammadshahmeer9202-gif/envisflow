@@ -1,9 +1,10 @@
 import prisma from "../db.server";
 
 export type RuleCondition = {
-  field: "cart_total" | "country" | "shipping_method";
+  field: "cart_total" | "cart_quantity" | "country" | "shipping_method";
   operator: string;
   value: string;
+  groupIndex?: number;
 };
 
 export type RuleActionInput = {
@@ -11,6 +12,22 @@ export type RuleActionInput = {
   actionValue: string;
   customTitle?: string;
 };
+
+function decodeCondition<T extends { field: string; operator: string; value: string }>(c: T) {
+  let operator = c.operator;
+  let groupIndex = 0;
+  const match = /^g(\d+)::(.+)$/.exec(c.operator);
+  if (match) {
+    groupIndex = Number(match[1]);
+    operator = match[2];
+  }
+  return { ...c, operator, groupIndex };
+}
+
+function encodeOperator(operator: string, groupIndex?: number) {
+  const g = Number.isFinite(groupIndex) ? Number(groupIndex) : 0;
+  return g > 0 ? `g${g}::${operator}` : operator;
+}
 
 function decodeAction<T extends { actionType: string; actionValue: string }>(a: T) {
   let actionValue = a.actionValue;
@@ -33,7 +50,11 @@ export async function getPaymentRules(shop: string) {
     orderBy: { priority: "asc" },
   });
 
-  return rules.map((r) => ({ ...r, actions: r.actions.map(decodeAction) }));
+  return rules.map((r) => ({
+    ...r,
+    conditions: r.conditions.map(decodeCondition),
+    actions: r.actions.map(decodeAction),
+  }));
 }
 
 export async function getPaymentRule(id: number, shop: string) {
@@ -42,7 +63,11 @@ export async function getPaymentRule(id: number, shop: string) {
     include: { conditions: true, actions: true },
   });
   if (!r) return null;
-  return { ...r, actions: r.actions.map(decodeAction) };
+  return {
+    ...r,
+    conditions: r.conditions.map(decodeCondition),
+    actions: r.actions.map(decodeAction),
+  };
 }
 
 export async function createPaymentRule(data: {
@@ -68,7 +93,7 @@ export async function createPaymentRule(data: {
       conditions: {
         create: data.conditions.map((c) => ({
           field: c.field,
-          operator: c.operator,
+          operator: encodeOperator(c.operator, c.groupIndex),
           value: c.value,
         })),
       },
@@ -114,7 +139,7 @@ export async function updatePaymentRule(
         conditions: {
           create: data.conditions.map((c) => ({
             field: c.field,
-            operator: c.operator,
+            operator: encodeOperator(c.operator, c.groupIndex),
             value: c.value,
           })),
         },

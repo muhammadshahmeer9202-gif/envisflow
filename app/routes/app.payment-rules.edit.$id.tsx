@@ -58,10 +58,11 @@ async function syncPaymentRulesMetafield(admin: any, shop: string) {
       .map((r) => ({
         id: r.id,
         priority: r.priority,
-        conditions: r.conditions.map((c) => ({
+        conditions: r.conditions.map((c: any) => ({
           field: c.field,
           operator: c.operator,
           value: c.value,
+          groupIndex: c.groupIndex ?? 0,
         })),
         actions: r.actions.map((a: any) => ({
           actionType: a.actionType,
@@ -125,15 +126,17 @@ function parseConditions(raw: FormDataEntryValue | null): RuleCondition[] {
             ? "country"
             : c.field === "shipping_method"
             ? "shipping_method"
+            : c.field === "cart_quantity"
+            ? "cart_quantity"
             : "cart_total",
         operator: String(c.operator || ""),
         value: String(c.value || ""),
+        groupIndex: Number.isFinite(Number(c.groupIndex)) ? Number(c.groupIndex) : 0,
       }));
   } catch {
     return [];
   }
 }
-
 function parseActions(raw: FormDataEntryValue | null): RuleActionInput[] {
   if (!raw) return [];
   try {

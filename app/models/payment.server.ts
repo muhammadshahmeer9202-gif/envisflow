@@ -1,54 +1,48 @@
 import prisma from "../db.server";
 
 export type RuleCondition = {
-  field: "cart_total" | "country";
+  field: "cart_total" | "country" | "shipping_method";
   operator: string;
   value: string;
 };
 
 export type RuleActionInput = {
-  actionType: "hide" | "move_first" | "move_last";
+  actionType: "hide" | "rename" | "move_first" | "move_last";
   actionValue: string;
+  customTitle?: string;
 };
 
-export async function getPaymentRules(shop: string) {
-  const shopRecord = await prisma.shop.findUnique({
-    where: { shop },
-  });
-
-  if (!shopRecord) {
-    return [];
+function decodeAction<T extends { actionType: string; actionValue: string }>(a: T) {
+  let actionValue = a.actionValue;
+  let customTitle: string | undefined;
+  if (a.actionType === "rename" && a.actionValue.includes(":::")) {
+    const parts = a.actionValue.split(":::");
+    actionValue = parts[0].trim();
+    customTitle = parts.slice(1).join(":::").trim();
   }
-
-  return prisma.rule.findMany({
-    where: {
-      shopId: shopRecord.id,
-      type: "PAYMENT",
-    },
-    include: {
-      conditions: true,
-      actions: true,
-    },
-    orderBy: {
-      priority: "asc",
-    },
-  });
+  return { ...a, actionValue, customTitle };
 }
 
-// Scoped to `shop` so a rule belonging to a different merchant can never be
-// read, edited, or deleted through a guessed/incremented id (IDOR fix).
-export async function getPaymentRule(id: number, shop: string) {
-  return prisma.rule.findFirst({
-    where: {
-      id,
-      type: "PAYMENT",
-      shop: { shop },
-    },
-    include: {
-      conditions: true,
-      actions: true,
-    },
+export async function getPaymentRules(shop: string) {
+  const shopRecord = await prisma.shop.findUnique({ where: { shop } });
+  if (!shopRecord) return [];
+
+  const rules = await prisma.rule.findMany({
+    where: { shopId: shopRecord.id, type: "PAYMENT" },
+    include: { conditions: true, actions: true },
+    orderBy: { priority: "asc" },
   });
+
+  return rules.map((r) => ({ ...r, actions: r.actions.map(decodeAction) }));
+}
+
+export async function getPaymentRule(id: number, shop: string) {
+  const r = await prisma.rule.findFirst({
+    where: { id, type: "PAYMENT", shop: { shop } },
+    include: { conditions: true, actions: true },
+  });
+  if (!r) return null;
+  return { ...r, actions: r.actions.map(decodeAction) };
 }
 
 export async function createPaymentRule(data: {
@@ -59,14 +53,9 @@ export async function createPaymentRule(data: {
   conditions: RuleCondition[];
   actions: RuleActionInput[];
 }) {
-  let shopRecord = await prisma.shop.findUnique({
-    where: { shop: data.shop },
-  });
-
+  let shopRecord = await prisma.shop.findUnique({ where: { shop: data.shop } });
   if (!shopRecord) {
-    shopRecord = await prisma.shop.create({
-      data: { shop: data.shop },
-    });
+    shopRecord = await prisma.shop.create({ data: { shop: data.shop } });
   }
 
   return prisma.rule.create({
@@ -86,16 +75,16 @@ export async function createPaymentRule(data: {
       actions: {
         create: data.actions.map((a) => ({
           actionType: a.actionType,
-          actionValue: a.actionValue,
+          actionValue:
+            a.actionType === "rename" && a.customTitle
+              ? `${a.actionValue}:::${a.customTitle}`
+              : a.actionValue,
         })),
       },
     },
   });
 }
 
-// updateMany can't touch nested relations, so we verify ownership first,
-// then replace conditions/actions inside a transaction. Either way the
-// rule id is always checked against `shop` before anything is written.
 export async function updatePaymentRule(
   id: number,
   shop: string,
@@ -111,10 +100,7 @@ export async function updatePaymentRule(
     where: { id, type: "PAYMENT", shop: { shop } },
     select: { id: true },
   });
-
-  if (!owned) {
-    throw new Response("Rule not found", { status: 404 });
-  }
+  if (!owned) throw new Response("Rule not found", { status: 404 });
 
   return prisma.$transaction([
     prisma.condition.deleteMany({ where: { ruleId: id } }),
@@ -135,7 +121,10 @@ export async function updatePaymentRule(
         actions: {
           create: data.actions.map((a) => ({
             actionType: a.actionType,
-            actionValue: a.actionValue,
+            actionValue:
+              a.actionType === "rename" && a.customTitle
+                ? `${a.actionValue}:::${a.customTitle}`
+                : a.actionValue,
           })),
         },
       },
@@ -145,16 +134,8 @@ export async function updatePaymentRule(
 
 export async function deletePaymentRule(id: number, shop: string) {
   const result = await prisma.rule.deleteMany({
-    where: {
-      id,
-      type: "PAYMENT",
-      shop: { shop },
-    },
+    where: { id, type: "PAYMENT", shop: { shop } },
   });
-
-  if (result.count === 0) {
-    throw new Response("Rule not found", { status: 404 });
-  }
-
+  if (result.count === 0) throw new Response("Rule not found", { status: 404 });
   return result;
 }

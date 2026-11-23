@@ -118,9 +118,10 @@ async function syncPaymentRulesLocal(admin: any, shop: string) {
           operator: c.operator,
           value: c.value,
         })),
-        actions: r.actions.map((a) => ({
+        actions: r.actions.map((a: any) => ({
           actionType: a.actionType,
           actionValue: a.actionValue,
+          customTitle: a.customTitle || undefined,
         })),
       }));
 
@@ -174,7 +175,12 @@ function parseConditions(raw: FormDataEntryValue | null): RuleCondition[] {
     return parsed
       .filter((c) => c && c.value !== "")
       .map((c) => ({
-        field: c.field === "country" ? "country" : "cart_total",
+        field:
+          c.field === "country"
+            ? "country"
+            : c.field === "shipping_method"
+            ? "shipping_method"
+            : "cart_total",
         operator: String(c.operator || ""),
         value: String(c.value || ""),
       }));
@@ -192,10 +198,13 @@ function parseActions(raw: FormDataEntryValue | null): RuleActionInput[] {
       .filter((a) => a && a.actionValue !== "")
       .map((a) => ({
         actionType:
-          a.actionType === "move_first" || a.actionType === "move_last"
+          a.actionType === "rename" ||
+          a.actionType === "move_first" ||
+          a.actionType === "move_last"
             ? a.actionType
             : "hide",
         actionValue: String(a.actionValue || ""),
+        customTitle: a.customTitle ? String(a.customTitle) : undefined,
       }));
   } catch {
     return [];

@@ -12,6 +12,10 @@ query CartPaymentMethodsTransformRunInput {
       deliveryAddress {
         countryCode
       }
+      selectedDeliveryOption {
+        title
+        handle
+      }
     }
   }
   paymentMethods {

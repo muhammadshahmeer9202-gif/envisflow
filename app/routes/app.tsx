@@ -22,6 +22,7 @@ export default function App() {
     { label: "Analytics", path: "/app/analytics", icon: "📊" },
     { label: "Billing", path: "/app/billing", icon: "💰" },
     { label: "Settings", path: "/app/settings", icon: "⚙️" },
+    { label: "Guide", path: "/app/guide", icon: "📘" },
   ];
 
   return (
@@ -35,6 +36,7 @@ export default function App() {
         <Link to="/app/analytics">Analytics</Link>
         <Link to="/app/billing">Billing</Link>
         <Link to="/app/settings">Settings</Link>
+        <Link to="/app/guide">Guide</Link>
       </ui-nav-menu>
 
       {/* Global Polaris Container */}

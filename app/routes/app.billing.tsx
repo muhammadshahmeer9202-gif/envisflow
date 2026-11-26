@@ -74,12 +74,12 @@ export async function action({ request }: ActionFunctionArgs) {
   }
 
   // 2. PAID PLANS (Pro / Enterprise)
-  const prices: Record<string, number> = {
-    Pro: 9.0,
-    Enterprise: 29.0,
-  };
+const prices: Record<string, number> = {
+  Pro: 4.99,
+  Enterprise: 14.99,
+};
 
-  const amount = prices[selectedPlan] || 9.0;
+const amount = prices[selectedPlan] || 4.99;
   const returnUrl = `${process.env.SHOPIFY_APP_URL || new URL(request.url).origin}/app/billing?plan_approved=${selectedPlan}`;
 
   try {
@@ -192,7 +192,7 @@ export default function Billing() {
     },
     {
       name: "Pro",
-      price: "$9",
+      price: "$4.99",
       period: "per month",
       description: "Unlimited checkout protection and automation rules.",
       features: [
@@ -207,7 +207,7 @@ export default function Billing() {
     },
     {
       name: "Enterprise",
-      price: "$29",
+      price: "$14.99",
       period: "per month",
       description: "For high-volume stores needing dedicated rules & support.",
       features: [

@@ -85,7 +85,7 @@ export async function action({ request }: ActionFunctionArgs) {
   const ruleType = String(formData.get("ruleType") || "min_order_total").trim();
 
   if (!isPro && existingCount >= 2) {
-    return { error: "Starter Plan allows up to 2 rules. Upgrade to Pro ($9/mo) for unlimited rules." };
+    return { error: "Free Plan allows up to 2 rules. Upgrade to Pro ($9/mo) for unlimited rules." };
   }
 
   if (!isPro && ruleType === "block_po_box") {
@@ -169,7 +169,7 @@ export default function CheckoutRules() {
         </span>
       </header>
 
-      {/* Limit Reached Banner for Starter Plan */}
+      {/* Limit Reached Banner for Free Plan*/}
       {isLimitReached && (
         <div
           style={{
@@ -184,7 +184,7 @@ export default function CheckoutRules() {
           }}
         >
           <div>
-            <strong style={{ fontSize: "14px", color: "#8a6100" }}>🔒 Starter Plan Limit Reached (2/2 Validation Rules)</strong>
+            <strong style={{ fontSize: "14px", color: "#8a6100" }}>🔒 Free Plan Limit Reached (2/2 Validation Rules)</strong>
             <p style={{ margin: "2px 0 0", fontSize: "13px", color: "#6d7175" }}>
               Upgrade to PayFlow Pro ($4.99/mo) for unlimited validation rules and PO Box blocking.
             </p>
@@ -257,8 +257,8 @@ export default function CheckoutRules() {
                 onChange={(e) => setSelectedType(e.target.value)}
                 style={{ width: "100%", padding: "9px 12px", borderRadius: "6px", border: "1px solid #c4cdd5", boxSizing: "border-box", background: "#fff" }}
               >
-                <option value="min_order_total">Minimum Order Amount (Starter / Free)</option>
-                <option value="max_order_total">Maximum Order Amount (Starter / Free)</option>
+                <option value="min_order_total">Minimum Order Amount (Free Plan)</option>
+                <option value="max_order_total">Maximum Order Amount (Free Plan)</option>
                 <option value="block_po_box">
                   {isPro ? "Block PO Box Shipping Addresses (Pro)" : "🔒 Block PO Box Shipping Addresses (Pro - $9/mo)"}
                 </option>
@@ -300,14 +300,14 @@ export default function CheckoutRules() {
                   {isEnterpriseRuleLocked
                     ? "Enterprise Exclusive Feature ($29/mo)"
                     : isLimitReached
-                    ? "Starter Plan Limit Reached (2/2 Rules)"
+                    ? "Free Plan Limit Reached (2/2 Rules)"
                     : "Pro Plan Feature ($9/mo)"}
                 </h4>
                 <p style={{ margin: "0 0 14px 0", fontSize: "13px", color: "#6d7175", maxWidth: "440px" }}>
                   {isEnterpriseRuleLocked
                     ? "Multi-Location Country Blocking and Custom Regex Address Validation are available exclusively on the Enterprise Plan."
                     : isLimitReached
-                    ? "You have reached the 2-rule limit on the free Starter plan. Upgrade to Pro for unlimited validation rules."
+                    ? "You have reached the 2-rule limit on the Free Plan. Upgrade to Pro for unlimited validation rules."
                     : "Blocking PO Box addresses requires the PayFlow Pro plan."}
                 </p>
                 <Link

@@ -33,7 +33,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
     // Development mode fallback
   }
 
-  let currentPlan = "Starter";
+  let currentPlan = "Free";
 
   if (activeSubscription && activeSubscription.status === "ACTIVE") {
     if (activeSubscription.name.toLowerCase().includes("enterprise")) {
@@ -47,7 +47,8 @@ export async function loader({ request }: LoaderFunctionArgs) {
     });
   } else {
     const shopRecord = await prisma.shop.findUnique({ where: { shop: session.shop } });
-    currentPlan = shopRecord?.plan || "Starter";
+    const rawPlan = shopRecord?.plan || "Free";
+    currentPlan = rawPlan.toLowerCase() === "starter" ? "Free" : rawPlan;
   }
 
   return {
@@ -61,25 +62,25 @@ export async function loader({ request }: LoaderFunctionArgs) {
 export async function action({ request }: ActionFunctionArgs) {
   const { admin, session } = await authenticate.admin(request);
   const formData = await request.formData();
-  const selectedPlan = String(formData.get("plan") || "Starter");
+  const selectedPlan = String(formData.get("plan") || "Free");
   const isTest = process.env.SHOPIFY_BILLING_TEST === "true";
 
   // 1. FREE PLAN
-  if (selectedPlan === "Starter") {
+  if (selectedPlan === "Free" || selectedPlan === "Starter") {
     await prisma.shop.update({
       where: { shop: session.shop },
-      data: { plan: "Starter" },
+      data: { plan: "Free" },
     });
-    return { success: true, message: "Switched to Starter Free Plan." };
+    return { success: true, message: "Switched to Free Plan." };
   }
 
   // 2. PAID PLANS (Pro / Enterprise)
-const prices: Record<string, number> = {
-  Pro: 4.99,
-  Enterprise: 14.99,
-};
+  const prices: Record<string, number> = {
+    Pro: 4.99,
+    Enterprise: 14.99,
+  };
 
-const amount = prices[selectedPlan] || 4.99;
+  const amount = prices[selectedPlan] || 4.99;
   const returnUrl = `${process.env.SHOPIFY_APP_URL || new URL(request.url).origin}/app/billing?plan_approved=${selectedPlan}`;
 
   try {
@@ -178,7 +179,7 @@ export default function Billing() {
 
   const plans = [
     {
-      name: "Starter",
+      name: "Free",
       price: "$0",
       period: "Forever Free",
       description: "For small stores testing basic checkout rules.",
@@ -226,7 +227,7 @@ export default function Billing() {
       {/* Header */}
       <header style={{ textAlign: "center", marginBottom: "32px" }}>
         <h1 style={{ fontSize: "28px", fontWeight: "700", margin: "0 0 8px 0", color: "#202223" }}>
-          Subscription Plans & Pricing
+          Subscription Plans &amp; Pricing
         </h1>
         <p style={{ color: "#6d7175", fontSize: "14px", margin: 0 }}>
           All subscriptions are processed securely through official Shopify App Billing.
@@ -331,7 +332,7 @@ export default function Billing() {
                     color: isCurrent ? "#8c9196" : "#fff",
                   }}
                 >
-                  {isCurrent ? "✓ Active Plan" : p.name === "Starter" ? "Downgrade to Free" : `Subscribe to ${p.name}`}
+                  {isCurrent ? "✓ Active Plan" : p.name === "Free" ? "Downgrade to Free" : `Subscribe to ${p.name}`}
                 </button>
               </Form>
 

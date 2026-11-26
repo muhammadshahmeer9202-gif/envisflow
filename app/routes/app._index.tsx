@@ -17,7 +17,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
   return {
     shopDomain,
     shopName: shopRecord?.name || shopDomain.split(".")[0],
-    plan: shopRecord?.plan || "Starter",
+    plan: shopRecord?.plan || "Free",
     stats: {
       paymentCount,
       shippingCount,
@@ -118,7 +118,7 @@ export default function AppIndex() {
                 textDecoration: "none",
               }}
             >
-              {plan === "Starter" ? "Upgrade Plan →" : "Manage Plan →"}
+              {plan === "Free" ? "Upgrade Plan →" : "Manage Plan →"}
             </Link>
           </div>
         </div>

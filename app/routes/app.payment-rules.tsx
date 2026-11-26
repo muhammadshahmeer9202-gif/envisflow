@@ -231,7 +231,7 @@ export default function PaymentRules() {
           <div>
             <strong style={{ fontSize: "14px", color: "#8a6100" }}>🔒 Starter Plan Limit Reached (2/2 Payment Rules)</strong>
             <p style={{ margin: "2px 0 0", fontSize: "13px", color: "#6d7175" }}>
-              Upgrade to PayFlow Pro ($19/mo) to create unlimited payment gateway hiding and reordering rules.
+              Upgrade to PayFlow Pro ($4.99/mo) to create unlimited payment gateway hiding and reordering rules.
             </p>
           </div>
           <Link

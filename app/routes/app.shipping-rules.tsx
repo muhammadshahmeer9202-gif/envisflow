@@ -13,7 +13,8 @@ export async function loader({ request }: LoaderFunctionArgs) {
     prisma.shop.findUnique({ where: { shop: session.shop } }),
   ]);
 
-  const currentPlan = shopRecord?.plan || "Starter";
+  const rawPlan = shopRecord?.plan || "Free";
+  const currentPlan = rawPlan.toLowerCase() === "starter" ? "Free" : rawPlan;
   const isPro = currentPlan.toLowerCase() === "pro" || currentPlan.toLowerCase() === "enterprise";
 
   return { rules, currentPlan, isPro };

@@ -17,7 +17,12 @@ export async function loader({ request }: LoaderFunctionArgs) {
   return {
     shopDomain,
     shopName: shopRecord?.name || shopDomain.split(".")[0],
-    plan: shopRecord?.plan || "Free",
+      plan:
+          !shopRecord?.plan ||
+          shopRecord.plan.toLowerCase() === "starter" ||
+          shopRecord.plan.toLowerCase() === "free plan"
+        ? "Free"
+        : shopRecord.plan,
     stats: {
       paymentCount,
       shippingCount,

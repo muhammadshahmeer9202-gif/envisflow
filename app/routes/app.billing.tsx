@@ -48,7 +48,12 @@ export async function loader({ request }: LoaderFunctionArgs) {
   } else {
     const shopRecord = await prisma.shop.findUnique({ where: { shop: session.shop } });
     const rawPlan = shopRecord?.plan || "Free";
-    currentPlan = rawPlan.toLowerCase() === "starter" ? "Free" : rawPlan;
+    currentPlan =
+      rawPlan.toLowerCase() === "starter" ||
+      rawPlan.toLowerCase() === "free plan" ||
+      rawPlan.toLowerCase() === "free"
+        ? "Free"
+        : rawPlan;
   }
 
   return {
@@ -66,7 +71,7 @@ export async function action({ request }: ActionFunctionArgs) {
   const isTest = process.env.SHOPIFY_BILLING_TEST === "true";
 
   // 1. FREE PLAN
-  if (selectedPlan === "Free" || selectedPlan === "Starter") {
+  if (selectedPlan === "Free" || selectedPlan === "Free Plan" || selectedPlan === "Starter") {
     await prisma.shop.update({
       where: { shop: session.shop },
       data: { plan: "Free" },

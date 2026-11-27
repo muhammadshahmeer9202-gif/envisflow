@@ -11,7 +11,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
   const shopRecord = await prisma.shop.findUnique({
     where: { shop },
   });
-  const currentPlan = shopRecord?.plan || "Starter";
+  const currentPlan = shopRecord?.plan || "Free Plan";
   const isPro = currentPlan.toLowerCase() === "pro" || currentPlan.toLowerCase() === "enterprise";
 
   // 2. Fetch Payment Rules (Only type: "PAYMENT")

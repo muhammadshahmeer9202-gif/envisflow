@@ -18,7 +18,8 @@ export async function loader({ request }: LoaderFunctionArgs) {
     }),
   ]);
 
-  const currentPlan = shopRecord?.plan || "Starter";
+  const rawPlan = shopRecord?.plan || "Free";
+  const currentPlan = rawPlan.toLowerCase() === "starter" ? "Free" : rawPlan;
   const planLower = currentPlan.toLowerCase();
   const isPro = planLower === "pro" || planLower === "enterprise";
   const isEnterprise = planLower === "enterprise";
@@ -77,7 +78,8 @@ export async function action({ request }: ActionFunctionArgs) {
     prisma.shop.findUnique({ where: { shop: session.shop } }),
   ]);
 
-  const currentPlan = shopRecord?.plan || "Starter";
+  const rawPlan = shopRecord?.plan || "Free";
+  const currentPlan = rawPlan.toLowerCase() === "starter" ? "Free" : rawPlan;
   const planLower = currentPlan.toLowerCase();
   const isPro = planLower === "pro" || planLower === "enterprise";
   const isEnterprise = planLower === "enterprise";

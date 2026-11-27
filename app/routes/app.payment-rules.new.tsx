@@ -113,7 +113,7 @@ async function syncPaymentRulesLocal(admin: any, shop: string) {
       .map((r) => ({
         id: r.id,
         priority: r.priority,
-       conditions: r.conditions.map((c: any) => ({
+        conditions: r.conditions.map((c: any) => ({
           field: c.field,
           operator: c.operator,
           value: c.value,
@@ -247,19 +247,160 @@ export async function action({ request }: ActionFunctionArgs) {
   return redirect("/app/payment-rules");
 }
 
+/* -------------------------------------------------------------------------- */
+/*  Icons                                                                     */
+/* -------------------------------------------------------------------------- */
+
+const svgBase = (size: number) => ({
+  width: size,
+  height: size,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.9,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+});
+
+type P = { size?: number };
+
+const IconCard = ({ size = 26 }: P) => (
+  <svg {...svgBase(size)}>
+    <rect x="2.5" y="5" width="19" height="14" rx="3" />
+    <path d="M2.5 10h19" />
+    <path d="M6.5 15h4" />
+  </svg>
+);
+const IconBack = ({ size = 15 }: P) => (
+  <svg {...svgBase(size)} strokeWidth={2.2}>
+    <path d="M19 12H5" />
+    <path d="M11 6l-6 6 6 6" />
+  </svg>
+);
+const IconTag = ({ size = 18 }: P) => (
+  <svg {...svgBase(size)}>
+    <path d="M3 12V4h8l10 10-8 8L3 12z" />
+    <circle cx="7.5" cy="8.5" r="1.3" />
+  </svg>
+);
+const IconFilter = ({ size = 18 }: P) => (
+  <svg {...svgBase(size)}>
+    <path d="M3 5h18l-7 8v6l-4-2v-4L3 5z" />
+  </svg>
+);
+const IconBolt = ({ size = 18 }: P) => (
+  <svg {...svgBase(size)}>
+    <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
+  </svg>
+);
+
+/* -------------------------------------------------------------------------- */
+/*  Styles                                                                    */
+/* -------------------------------------------------------------------------- */
+
+const css = `
+.pn-root {
+  --ink: #0f1a17; --text: #1f2a27; --muted: #667370; --line: #e4e9e7; --soft: #f5f8f7;
+  --brand: #008060; --blue: #2f6fdd;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  max-width: 920px; margin: 0 auto; padding: 8px 24px 56px;
+  -webkit-font-smoothing: antialiased;
+}
+.pn-root *, .pn-root *::before, .pn-root *::after { box-sizing: border-box; }
+.pn-root a { text-decoration: none; }
+
+.pn-back {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 10px; margin-bottom: 18px;
+  font-size: 13px; font-weight: 700; color: var(--text); background: #fff; border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgba(16,24,20,.04); transition: all .15s ease; animation: pn-rise .4s ease both;
+}
+.pn-back:hover { color: var(--brand); border-color: var(--brand); background: #f3fbf8; transform: translateX(-2px); }
+
+.pn-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; animation: pn-rise .5s ease both; }
+.pn-header-icon {
+  width: 54px; height: 54px; border-radius: 16px; flex: none; color: #fff; display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(145deg, #4a8cf0, #1f4fb0); box-shadow: 0 12px 20px -10px rgba(47,111,221,.8), inset 0 1px 0 rgba(255,255,255,.25);
+}
+.pn-eyebrow { display: inline-block; margin-bottom: 4px; font-size: 11px; font-weight: 800; letter-spacing: .9px; color: var(--blue); }
+.pn-header h1 { margin: 0 0 4px; font-size: 26px; font-weight: 800; letter-spacing: -.6px; color: var(--ink); }
+.pn-header p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+
+.pn-tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 22px; }
+.pn-tip {
+  display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-radius: 14px;
+  background: linear-gradient(180deg, #f8fbff, #fff); border: 1px solid #d9e6fb; animation: pn-rise .55s ease both;
+}
+.pn-tip-icon { width: 34px; height: 34px; border-radius: 10px; flex: none; display: inline-flex; align-items: center; justify-content: center; color: var(--blue); background: #e8f0fd; }
+.pn-tip b { display: block; font-size: 13px; font-weight: 800; color: var(--ink); }
+.pn-tip span { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+
+.pn-form { animation: pn-rise .6s ease both; }
+
+.pn-root a:focus-visible { outline: 3px solid rgba(0,128,96,.45); outline-offset: 2px; }
+
+@keyframes pn-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (max-width: 640px) {
+  .pn-root { padding: 4px 14px 40px; }
+  .pn-header h1 { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .pn-root * { animation: none !important; transition: none !important; } }
+`;
+
+/* -------------------------------------------------------------------------- */
+/*  Component                                                                 */
+/* -------------------------------------------------------------------------- */
+
 export default function NewPaymentRule() {
   const actionData = useActionData<typeof action>();
 
   return (
-    <div style={{ maxWidth: "900px", margin: "0 auto", padding: "0 24px", fontFamily: "system-ui, -apple-system, sans-serif" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px" }}>
-        <h1 style={{ fontSize: "24px", fontWeight: "700", margin: 0, color: "#202223" }}>Create Payment Rule</h1>
-        <Link to="/app/payment-rules" style={{ color: "#006f5c", fontSize: "13px", fontWeight: "600", textDecoration: "none" }}>
-          ← Back to Payment Rules
-        </Link>
-      </div>
+    <div className="pn-root">
+      <style>{css}</style>
 
-      <PaymentRuleForm submitLabel="Create Rule" error={actionData?.error} />
+      <Link to="/app/payment-rules" className="pn-back">
+        <IconBack /> Back to Payment Rules
+      </Link>
+
+      <header className="pn-header">
+        <span className="pn-header-icon">
+          <IconCard />
+        </span>
+        <div>
+          <span className="pn-eyebrow">NEW RULE</span>
+          <h1>Create Payment Rule</h1>
+          <p>Hide, rename, or reorder payment methods based on shipping method, country, cart total, or quantity.</p>
+        </div>
+      </header>
+
+      <section className="pn-tips" aria-label="How it works">
+        <div className="pn-tip" style={{ animationDelay: "0ms" }}>
+          <span className="pn-tip-icon"><IconTag /></span>
+          <div>
+            <b>1. Name your rule</b>
+            <span>Pick a clear name so you can find it later.</span>
+          </div>
+        </div>
+        <div className="pn-tip" style={{ animationDelay: "70ms" }}>
+          <span className="pn-tip-icon"><IconFilter /></span>
+          <div>
+            <b>2. Add conditions</b>
+            <span>Match on shipping method, country, cart total, or quantity.</span>
+          </div>
+        </div>
+        <div className="pn-tip" style={{ animationDelay: "140ms" }}>
+          <span className="pn-tip-icon"><IconBolt /></span>
+          <div>
+            <b>3. Add actions</b>
+            <span>Hide, rename, or move a payment method to first or last. At least one action is required.</span>
+          </div>
+        </div>
+      </section>
+
+      <div className="pn-form">
+        <PaymentRuleForm submitLabel="Create Rule" error={actionData?.error} />
+      </div>
     </div>
   );
 }

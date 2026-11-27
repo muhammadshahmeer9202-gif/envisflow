@@ -71,7 +71,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
   return {
     shopDomain: session.shop,
     shopName: shop?.name || session.shop.split(".")[0],
-    plan: shop?.plan || "Starter",
+    plan: shop?.plan || "Free Plan",
   };
 }
 
@@ -391,7 +391,12 @@ export default function Settings() {
         </div>
 
         <div className="st-id">
-          <span className="st-avatar">{initial}</span>
+          <img
+            src="/logo.jpg"
+            alt="Envisflow"
+            className="st-avatar"
+            style={{ objectFit: "cover", padding: 0 }}
+          />
           <div>
             <b>{shopName}</b>
             <span>{shopDomain}</span>

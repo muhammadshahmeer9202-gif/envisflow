@@ -54,6 +54,220 @@ function formatActionLabel(actionType: string, actionValue: string) {
   return `${actionType}: ${actionValue}`;
 }
 
+/* -------------------------------------------------------------------------- */
+/*  Icons                                                                     */
+/* -------------------------------------------------------------------------- */
+
+const svgBase = (size: number) => ({
+  width: size,
+  height: size,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.9,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+});
+
+type P = { size?: number };
+
+const IconTruck = ({ size = 26 }: P) => (
+  <svg {...svgBase(size)}>
+    <path d="M2.5 6.5h11v10h-11z" />
+    <path d="M13.5 10h4l3 3v3.5h-7" />
+    <circle cx="7" cy="17.5" r="1.8" />
+    <circle cx="17" cy="17.5" r="1.8" />
+  </svg>
+);
+const IconPlus = ({ size = 16 }: P) => (
+  <svg {...svgBase(size)} strokeWidth={2.4}>
+    <path d="M12 5v14" />
+    <path d="M5 12h14" />
+  </svg>
+);
+const IconLock = ({ size = 15 }: P) => (
+  <svg {...svgBase(size)}>
+    <rect x="4.5" y="10.5" width="15" height="10" rx="2.5" />
+    <path d="M8 10.5V8a4 4 0 118 0v2.5" />
+  </svg>
+);
+const IconEdit = ({ size = 14 }: P) => (
+  <svg {...svgBase(size)}>
+    <path d="M4 20h4L19 9a2.1 2.1 0 00-3-3L5 17l-1 3z" />
+    <path d="M14.5 7.5l3 3" />
+  </svg>
+);
+const IconTrash = ({ size = 14 }: P) => (
+  <svg {...svgBase(size)}>
+    <path d="M4 7h16" />
+    <path d="M9 7V4.5h6V7" />
+    <path d="M6.5 7l1 13h9l1-13" />
+    <path d="M10 11v6" />
+    <path d="M14 11v6" />
+  </svg>
+);
+const IconPower = ({ size = 14 }: P) => (
+  <svg {...svgBase(size)}>
+    <path d="M12 3v8" />
+    <path d="M6.3 6.8a8 8 0 1011.4 0" />
+  </svg>
+);
+const IconCheck = ({ size = 20 }: P) => (
+  <svg {...svgBase(size)} strokeWidth={3}>
+    <path d="M5 12.5l4.5 4.5L19 7.5" />
+  </svg>
+);
+const IconArrow = ({ size = 14 }: P) => (
+  <svg {...svgBase(size)} strokeWidth={2.2}>
+    <path d="M5 12h14" />
+    <path d="M13 6l6 6-6 6" />
+  </svg>
+);
+const IconLayers = ({ size = 20 }: P) => (
+  <svg {...svgBase(size)}>
+    <path d="M12 3l9 5-9 5-9-5 9-5z" />
+    <path d="M3 13l9 5 9-5" />
+  </svg>
+);
+const IconPause = ({ size = 20 }: P) => (
+  <svg {...svgBase(size)}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M10 9v6" />
+    <path d="M14 9v6" />
+  </svg>
+);
+const IconCrown = ({ size = 14 }: P) => (
+  <svg {...svgBase(size)} fill="currentColor" stroke="none">
+    <path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z" />
+  </svg>
+);
+const IconFilter = ({ size = 13 }: P) => (
+  <svg {...svgBase(size)}>
+    <path d="M3 5h18l-7 8v6l-4-2v-4L3 5z" />
+  </svg>
+);
+
+/* -------------------------------------------------------------------------- */
+/*  Styles                                                                    */
+/* -------------------------------------------------------------------------- */
+
+const css = `
+.sr-root {
+  --ink: #0f1a17; --text: #1f2a27; --muted: #667370; --line: #e4e9e7; --soft: #f5f8f7;
+  --brand: #008060; --brand-d: #00624a; --amber: #c58b00;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  max-width: 1120px; margin: 0 auto; padding: 8px 24px 48px;
+  -webkit-font-smoothing: antialiased;
+}
+.sr-root *, .sr-root *::before, .sr-root *::after { box-sizing: border-box; }
+.sr-root a { text-decoration: none; }
+
+/* Header */
+.sr-header { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 22px; animation: sr-rise .5s ease both; }
+.sr-title { display: flex; align-items: center; gap: 16px; }
+.sr-title-icon {
+  width: 54px; height: 54px; border-radius: 16px; flex: none; color: #fff; display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(145deg, #e0a416, #a36f00); box-shadow: 0 12px 20px -10px rgba(197,139,0,.8), inset 0 1px 0 rgba(255,255,255,.3);
+}
+.sr-header h1 { margin: 0 0 4px; font-size: 26px; font-weight: 800; letter-spacing: -.6px; color: var(--ink); }
+.sr-header p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); max-width: 600px; }
+.sr-header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.sr-plan { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+.sr-plan.free { background: #f0f2f1; color: #4a5551; border: 1px solid var(--line); }
+.sr-plan.pro { background: #e5f6ec; color: #0b6b3f; border: 1px solid #c6ebd5; }
+
+/* Buttons */
+.sr-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 18px; border-radius: 11px; border: none; cursor: pointer;
+  font-family: inherit; font-size: 13px; font-weight: 800; color: #fff; white-space: nowrap; transition: transform .18s ease, box-shadow .18s ease;
+}
+.sr-btn:hover { transform: translateY(-1px); }
+.sr-btn.green { background: linear-gradient(180deg, #0a9a76, var(--brand)); box-shadow: 0 8px 16px -8px rgba(0,128,96,.8), inset 0 1px 0 rgba(255,255,255,.2); }
+.sr-btn.dark { background: linear-gradient(180deg, #2a3a35, #10201b); box-shadow: 0 8px 16px -8px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.12); }
+.sr-btn.amber { background: linear-gradient(180deg, #e0a416, var(--amber)); box-shadow: 0 8px 16px -8px rgba(197,139,0,.7), inset 0 1px 0 rgba(255,255,255,.25); }
+
+/* Usage meter / limit banner */
+.sr-meter {
+  display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; padding: 16px 20px; border-radius: 16px;
+  background: #fff; border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(16,24,20,.04); animation: sr-rise .55s ease both;
+}
+.sr-meter.full { background: linear-gradient(180deg, #fffaf0, #fff); border-color: #f3d38a; }
+.sr-meter-left { flex: 1; min-width: 260px; }
+.sr-meter-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; color: var(--ink); }
+.sr-meter.full .sr-meter-title { color: #8a6100; }
+.sr-meter-sub { margin: 3px 0 10px; font-size: 13px; line-height: 1.55; color: var(--muted); }
+.sr-bar { height: 8px; border-radius: 99px; background: var(--soft); overflow: hidden; }
+.sr-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #0a9a76, var(--brand)); transition: width .7s cubic-bezier(.2,.8,.2,1); }
+.sr-meter.full .sr-bar i { background: linear-gradient(90deg, #f0b429, var(--amber)); }
+
+/* Mini stats */
+.sr-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 22px; }
+.sr-stat { display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 1px 2px rgba(16,24,20,.04); animation: sr-rise .55s ease both; }
+.sr-stat-icon { width: 42px; height: 42px; border-radius: 12px; flex: none; display: inline-flex; align-items: center; justify-content: center; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, #fff); }
+.sr-stat b { display: block; font-size: 24px; line-height: 1.1; font-weight: 800; letter-spacing: -.8px; color: var(--ink); }
+.sr-stat span { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+
+/* Card + table */
+.sr-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 26px; box-shadow: 0 1px 2px rgba(16,24,20,.04), 0 16px 32px -26px rgba(16,24,20,.3); animation: sr-rise .6s ease both; }
+.sr-card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.sr-card-head h3 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -.3px; color: var(--ink); }
+.sr-count { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px; color: var(--brand-d); background: #e5f6ec; }
+.sr-count i { width: 6px; height: 6px; border-radius: 50%; background: #16a34a; display: block; }
+.sr-table-wrap { overflow-x: auto; margin: 0 -8px; padding: 0 8px; }
+.sr-table { width: 100%; min-width: 820px; border-collapse: separate; border-spacing: 0; }
+.sr-table th { text-align: left; padding: 11px 14px; font-size: 11px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: var(--muted); background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.sr-table th:first-child { border-left: 1px solid var(--line); border-top-left-radius: 10px; border-bottom-left-radius: 10px; }
+.sr-table th:last-child { border-right: 1px solid var(--line); border-top-right-radius: 10px; border-bottom-right-radius: 10px; text-align: right; }
+.sr-table td { padding: 16px 14px; font-size: 13px; vertical-align: middle; border-bottom: 1px solid #eff2f1; }
+.sr-table tbody tr { transition: background .15s ease; }
+.sr-table tbody tr:hover { background: #fafcfb; }
+.sr-table tbody tr:last-child td { border-bottom: none; }
+.sr-name { display: flex; align-items: center; gap: 12px; }
+.sr-name-icon { width: 36px; height: 36px; border-radius: 10px; flex: none; display: inline-flex; align-items: center; justify-content: center; color: var(--amber); background: #fff3d6; }
+.sr-name b { display: block; font-size: 13.5px; font-weight: 800; color: var(--ink); }
+.sr-when { display: flex; align-items: flex-start; gap: 6px; margin-top: 3px; font-size: 12px; line-height: 1.45; color: var(--muted); max-width: 300px; }
+.sr-when svg { flex: none; margin-top: 2px; }
+.sr-pri { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 26px; padding: 0 9px; border-radius: 8px; font-weight: 800; font-size: 12px; background: var(--soft); border: 1px solid var(--line); color: var(--ink); }
+.sr-actions-cell { display: flex; flex-wrap: wrap; gap: 6px; max-width: 320px; }
+.sr-action-chip {
+  display: inline-block; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; line-height: 1.35;
+  color: #0a5f8a; background: #e6f4fb; border: 1px solid #cfe8f5; word-break: break-word;
+}
+.sr-status { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800; }
+.sr-status i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; display: block; }
+.sr-status.on { background: #e5f6ec; color: #0b6b3f; }
+.sr-status.off { background: #fdeeea; color: #b3301d; }
+.sr-manage { display: inline-flex; gap: 8px; justify-content: flex-end; align-items: center; }
+.sr-icon-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 9px; cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 700;
+  color: var(--text); background: #fff; border: 1px solid var(--line); transition: all .15s ease;
+}
+.sr-icon-btn:hover { border-color: var(--brand); color: var(--brand); background: #f3fbf8; }
+.sr-icon-btn.danger:hover { border-color: #d6402b; color: #d6402b; background: #fff5f3; }
+
+/* Empty */
+.sr-empty { text-align: center; padding: 48px 20px 36px; }
+.sr-empty-icon { width: 72px; height: 72px; border-radius: 22px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; color: var(--amber); background: #fff3d6; box-shadow: 0 0 0 9px rgba(255,243,214,.6); }
+.sr-empty h4 { margin: 0 0 6px; font-size: 18px; font-weight: 800; letter-spacing: -.3px; color: var(--ink); }
+.sr-empty p { margin: 0 auto 20px; max-width: 440px; font-size: 13.5px; line-height: 1.65; color: var(--muted); }
+
+.sr-root a:focus-visible, .sr-root button:focus-visible { outline: 3px solid rgba(0,128,96,.45); outline-offset: 2px; }
+
+@keyframes sr-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (max-width: 640px) {
+  .sr-root { padding: 4px 14px 36px; }
+  .sr-header h1 { font-size: 22px; }
+  .sr-card { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .sr-root * { animation: none !important; transition: none !important; } }
+`;
+
+/* -------------------------------------------------------------------------- */
+/*  Component                                                                 */
+/* -------------------------------------------------------------------------- */
+
 export default function ShippingRules() {
   const { rules, currentPlan, isPro } = useLoaderData<typeof loader>();
   const location = useLocation();
@@ -65,269 +279,203 @@ export default function ShippingRules() {
   }
 
   const activeCount = rules.filter((r) => r.status).length;
+  const disabledCount = rules.length - activeCount;
   const isLimitReached = !isPro && rules.length >= 2;
+  const usedPct = Math.min(100, Math.round((rules.length / 2) * 100));
 
   return (
-    <div style={{ maxWidth: "1050px", margin: "0 auto", padding: "0 24px", fontFamily: "system-ui, -apple-system, sans-serif" }}>
-      {/* Top Header */}
-      <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "24px" }}>
-        <div>
-          <h1 style={{ fontSize: "24px", fontWeight: "700", margin: "0 0 6px 0", color: "#202223" }}>
-            Shipping & Delivery Rules
-          </h1>
-          <p style={{ color: "#6d7175", margin: 0, fontSize: "14px" }}>
-            Configure free shipping thresholds, rename methods, and reorder delivery options at checkout.
-          </p>
+    <div className="sr-root">
+      <style>{css}</style>
+
+      {/* ------------------------------ Header ------------------------------ */}
+      <header className="sr-header">
+        <div className="sr-title">
+          <span className="sr-title-icon">
+            <IconTruck />
+          </span>
+          <div>
+            <h1>Shipping &amp; Delivery Rules</h1>
+            <p>Configure free shipping thresholds, rename methods, and reorder delivery options at checkout.</p>
+          </div>
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-          <span
-            style={{
-              background: isPro ? "#e3f1df" : "#f1f2f3",
-              color: isPro ? "#007f5f" : "#454f5b",
-              padding: "6px 12px",
-              borderRadius: "20px",
-              fontSize: "12px",
-              fontWeight: "700",
-            }}
-          >
-            {isPro ? `✓ ${currentPlan} Plan (Unlimited)` : `${currentPlan} Plan (${rules.length}/2 Rules Used)`}
+        <div className="sr-header-right">
+          <span className={`sr-plan ${isPro ? "pro" : "free"}`}>
+            {isPro ? (
+              <>
+                <IconCrown /> {currentPlan} Plan (Unlimited)
+              </>
+            ) : (
+              `${currentPlan} Plan (${rules.length}/2 Rules Used)`
+            )}
           </span>
 
           {isLimitReached ? (
-            <Link
-              to="/app/billing"
-              style={{
-                background: "#202223",
-                color: "#fff",
-                padding: "10px 18px",
-                borderRadius: "6px",
-                textDecoration: "none",
-                fontWeight: "600",
-                fontSize: "13px",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "6px",
-              }}
-            >
-              <span>🔒</span> Upgrade for More Rules
+            <Link to="/app/billing" className="sr-btn dark">
+              <IconLock /> Upgrade for More Rules
             </Link>
           ) : (
-            <Link
-              to="/app/shipping-rules/new"
-              style={{
-                background: "#008060",
-                color: "#fff",
-                padding: "10px 18px",
-                borderRadius: "6px",
-                textDecoration: "none",
-                fontWeight: "600",
-                fontSize: "14px",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "6px",
-                boxShadow: "0 1px 2px rgba(0,0,0,0.1)",
-              }}
-            >
-              <span>+</span> Create Shipping Rule
+            <Link to="/app/shipping-rules/new" className="sr-btn green">
+              <IconPlus /> Create Shipping Rule
             </Link>
           )}
         </div>
       </header>
 
-      {/* Free Plan Limit Banner */}
-      {isLimitReached && (
-        <div
-          style={{
-            background: "#fff",
-            border: "1px solid #ffd27d",
-            borderRadius: "10px",
-            padding: "16px 20px",
-            marginBottom: "24px",
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-          }}
-        >
-          <div>
-            <strong style={{ fontSize: "14px", color: "#8a6100" }}>🔒 Free Plan Limit Reached (2/2 Shipping Rules)</strong>
-            <p style={{ margin: "2px 0 0", fontSize: "13px", color: "#6d7175" }}>
-              Upgrade to PayFlow Pro ($4.99/mo) to create unlimited shipping customization rules.
-            </p>
+      {/* ------------------- Free plan usage / limit banner ------------------- */}
+      {!isPro && (
+        <div className={`sr-meter ${isLimitReached ? "full" : ""}`}>
+          <div className="sr-meter-left">
+            <div className="sr-meter-title">
+              {isLimitReached && <IconLock />}
+              {isLimitReached ? "Free Plan Limit Reached (2/2 Shipping Rules)" : `Free Plan Usage · ${rules.length} of 2 rules`}
+            </div>
+            <div className="sr-meter-sub">
+              {isLimitReached
+                ? "Upgrade to Pro ($4.99/mo) to create unlimited shipping customization rules."
+                : "Upgrade anytime to create unlimited shipping customization rules."}
+            </div>
+            <div className="sr-bar" role="progressbar" aria-valuemin={0} aria-valuemax={2} aria-valuenow={Math.min(rules.length, 2)}>
+              <i style={{ width: `${usedPct}%` }} />
+            </div>
           </div>
-          <Link
-            to="/app/billing"
-            style={{
-              background: "#008060",
-              color: "#fff",
-              padding: "8px 16px",
-              borderRadius: "6px",
-              textDecoration: "none",
-              fontSize: "13px",
-              fontWeight: "600",
-              whiteSpace: "nowrap",
-            }}
-          >
-            Upgrade to Pro ($9/mo)
+          <Link to="/app/billing" className={`sr-btn ${isLimitReached ? "amber" : "green"}`}>
+            Upgrade to Pro ($4.99/mo) <IconArrow />
           </Link>
         </div>
       )}
 
-      {/* Configured Shipping Rules Card */}
-      <div style={{ background: "#fff", border: "1px solid #e1e3e5", borderRadius: "10px", padding: "24px", boxShadow: "0 1px 3px rgba(0,0,0,0.05)" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px" }}>
-          <h3 style={{ margin: 0, fontSize: "16px", fontWeight: "600", color: "#202223" }}>
-            Configured Shipping Rules ({rules.length})
-          </h3>
-          <span style={{ fontSize: "12px", background: "#f1f2f3", color: "#454f5b", padding: "3px 10px", borderRadius: "12px", fontWeight: "500" }}>
-            {activeCount} Active in Checkout
+      {/* ------------------------------ Mini stats ------------------------------ */}
+      <section className="sr-stats">
+        <div className="sr-stat" style={{ ["--accent" as string]: "#c58b00" }}>
+          <span className="sr-stat-icon"><IconLayers /></span>
+          <div>
+            <b>{rules.length}</b>
+            <span>Total Rules</span>
+          </div>
+        </div>
+        <div className="sr-stat" style={{ ["--accent" as string]: "#008060", animationDelay: "70ms" }}>
+          <span className="sr-stat-icon"><IconCheck /></span>
+          <div>
+            <b>{activeCount}</b>
+            <span>Active in Checkout</span>
+          </div>
+        </div>
+        <div className="sr-stat" style={{ ["--accent" as string]: "#d6402b", animationDelay: "140ms" }}>
+          <span className="sr-stat-icon"><IconPause /></span>
+          <div>
+            <b>{disabledCount}</b>
+            <span>Disabled</span>
+          </div>
+        </div>
+      </section>
+
+      {/* ----------------------- Configured Shipping Rules ----------------------- */}
+      <section className="sr-card">
+        <div className="sr-card-head">
+          <h3>Configured Shipping Rules ({rules.length})</h3>
+          <span className="sr-count">
+            <i /> {activeCount} Active in Checkout
           </span>
         </div>
 
         {rules.length === 0 ? (
-          <div style={{ padding: "48px 24px", textAlign: "center" }}>
-            <span style={{ fontSize: "36px", display: "block", marginBottom: "12px" }}>🚚</span>
-            <h4 style={{ margin: "0 0 6px 0", fontSize: "16px", color: "#202223" }}>No Shipping Rules Configured</h4>
-            <p style={{ margin: "0 0 18px 0", color: "#6d7175", fontSize: "13px" }}>
-              Create your first delivery customization rule (e.g., Rename Standard to Free Standard Delivery over $100).
-            </p>
-            <Link
-              to="/app/shipping-rules/new"
-              style={{
-                background: "#008060",
-                color: "#fff",
-                padding: "8px 16px",
-                borderRadius: "6px",
-                textDecoration: "none",
-                fontWeight: "600",
-                fontSize: "13px",
-              }}
-            >
-              + Create Shipping Rule
+          <div className="sr-empty">
+            <div className="sr-empty-icon">
+              <IconTruck size={32} />
+            </div>
+            <h4>No Shipping Rules Configured</h4>
+            <p>Create your first delivery customization rule (e.g., Rename Standard to Free Standard Delivery over $100).</p>
+            <Link to="/app/shipping-rules/new" className="sr-btn green">
+              <IconPlus /> Create Shipping Rule
             </Link>
           </div>
         ) : (
-          <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left", fontSize: "13px" }}>
-            <thead>
-              <tr style={{ borderBottom: "1px solid #e1e3e5", color: "#6d7175", fontSize: "12px", textTransform: "uppercase" }}>
-                <th style={{ padding: "12px 10px" }}>Rule Name</th>
-                <th style={{ padding: "12px 10px" }}>Priority</th>
-                <th style={{ padding: "12px 10px" }}>Action</th>
-                <th style={{ padding: "12px 10px" }}>Status</th>
-                <th style={{ padding: "12px 10px", textAlign: "right" }}>Manage</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rules.map((rule) => (
-                <tr key={rule.id} style={{ borderBottom: "1px solid #f1f2f3" }}>
-                  <td style={{ padding: "14px 10px" }}>
-                    <div style={{ fontWeight: "600", color: "#202223" }}>{rule.name}</div>
-                    <div style={{ fontSize: "12px", color: "#6d7175", marginTop: "2px" }}>
-                      When: {rule.conditions?.map((c) => `${c.field} ${c.operator} ${c.value}`).join(", ") || "Always"}
-                    </div>
-                  </td>
-                  <td style={{ padding: "14px 10px" }}>
-                    <span style={{ background: "#f1f2f3", color: "#454f5b", padding: "2px 8px", borderRadius: "4px", fontSize: "12px", fontWeight: "500" }}>
-                      #{rule.priority}
-                    </span>
-                  </td>
-                  <td style={{ padding: "14px 10px" }}>
-                    {rule.actions?.map((a, idx) => (
-                      <span
-                        key={idx}
-                        style={{
-                          display: "inline-block",
-                          background: "#e0f5fe",
-                          color: "#006799",
-                          padding: "3px 8px",
-                          borderRadius: "4px",
-                          fontSize: "12px",
-                          fontWeight: "500",
-                          marginRight: "6px",
-                        }}
-                      >
-                        {formatActionLabel(a.actionType, a.actionValue)}
-                      </span>
-                    ))}
-                  </td>
-                  <td style={{ padding: "14px 10px" }}>
-                    <span
-                      style={{
-                        padding: "3px 8px",
-                        borderRadius: "4px",
-                        fontSize: "12px",
-                        fontWeight: "500",
-                        background: rule.status ? "#e3f1df" : "#ffebe6",
-                        color: rule.status ? "#007f5f" : "#d82c0d",
-                      }}
-                    >
-                      {rule.status ? "Active" : "Disabled"}
-                    </span>
-                  </td>
-                  <td style={{ padding: "14px 10px", textAlign: "right" }}>
-                    <div style={{ display: "inline-flex", gap: "10px", alignItems: "center" }}>
-                      <Form method="post" style={{ display: "inline" }}>
-                        <input type="hidden" name="intent" value="toggle" />
-                        <input type="hidden" name="id" value={rule.id} />
-                        <input type="hidden" name="currentStatus" value={String(rule.status)} />
-                        <button
-                          type="submit"
-                          style={{
-                            background: "#fff",
-                            border: "1px solid #c4cdd5",
-                            borderRadius: "6px",
-                            padding: "4px 10px",
-                            fontSize: "12px",
-                            fontWeight: "600",
-                            color: "#202223",
-                            cursor: "pointer",
-                          }}
-                        >
-                          {rule.status ? "Disable" : "Enable"}
-                        </button>
-                      </Form>
-
-                      <Link
-                        to={`/app/shipping-rules/edit/${rule.id}`}
-                        style={{ color: "#006f5c", textDecoration: "none", fontWeight: "600" }}
-                      >
-                        Edit
-                      </Link>
-
-                      <Form
-                        method="post"
-                        onSubmit={(e) => {
-                          if (!confirm(`Delete shipping rule "${rule.name}"?`)) {
-                            e.preventDefault();
-                          }
-                        }}
-                        style={{ display: "inline" }}
-                      >
-                        <input type="hidden" name="intent" value="delete" />
-                        <input type="hidden" name="id" value={rule.id} />
-                        <button
-                          type="submit"
-                          style={{
-                            background: "transparent",
-                            border: "none",
-                            color: "#d82c0d",
-                            cursor: "pointer",
-                            fontWeight: "600",
-                            padding: 0,
-                            fontSize: "13px",
-                          }}
-                        >
-                          Delete
-                        </button>
-                      </Form>
-                    </div>
-                  </td>
+          <div className="sr-table-wrap">
+            <table className="sr-table">
+              <thead>
+                <tr>
+                  <th>Rule Name</th>
+                  <th>Priority</th>
+                  <th>Action</th>
+                  <th>Status</th>
+                  <th>Manage</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {rules.map((rule) => (
+                  <tr key={rule.id}>
+                    <td>
+                      <div className="sr-name">
+                        <span className="sr-name-icon"><IconTruck size={18} /></span>
+                        <div>
+                          <b>{rule.name}</b>
+                          <div className="sr-when">
+                            <IconFilter />
+                            <span>
+                              When: {rule.conditions?.map((c) => `${c.field} ${c.operator} ${c.value}`).join(", ") || "Always"}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <span className="sr-pri">#{rule.priority}</span>
+                    </td>
+                    <td>
+                      <div className="sr-actions-cell">
+                        {rule.actions?.map((a, idx) => (
+                          <span key={idx} className="sr-action-chip">
+                            {formatActionLabel(a.actionType, a.actionValue)}
+                          </span>
+                        ))}
+                      </div>
+                    </td>
+                    <td>
+                      <span className={`sr-status ${rule.status ? "on" : "off"}`}>
+                        <i />
+                        {rule.status ? "Active" : "Disabled"}
+                      </span>
+                    </td>
+                    <td>
+                      <div className="sr-manage">
+                        <Form method="post" style={{ display: "inline" }}>
+                          <input type="hidden" name="intent" value="toggle" />
+                          <input type="hidden" name="id" value={rule.id} />
+                          <input type="hidden" name="currentStatus" value={String(rule.status)} />
+                          <button type="submit" className="sr-icon-btn">
+                            <IconPower /> {rule.status ? "Disable" : "Enable"}
+                          </button>
+                        </Form>
+
+                        <Link to={`/app/shipping-rules/edit/${rule.id}`} className="sr-icon-btn">
+                          <IconEdit /> Edit
+                        </Link>
+
+                        <Form
+                          method="post"
+                          onSubmit={(e) => {
+                            if (!confirm(`Delete shipping rule "${rule.name}"?`)) {
+                              e.preventDefault();
+                            }
+                          }}
+                          style={{ display: "inline" }}
+                        >
+                          <input type="hidden" name="intent" value="delete" />
+                          <input type="hidden" name="id" value={rule.id} />
+                          <button type="submit" className="sr-icon-btn danger">
+                            <IconTrash /> Delete
+                          </button>
+                        </Form>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
-      </div>
+      </section>
     </div>
   );
 }

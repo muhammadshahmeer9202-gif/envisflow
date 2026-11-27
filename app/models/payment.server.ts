@@ -9,6 +9,7 @@ export type RuleCondition = {
 
 export type RuleActionInput = {
   actionType: "hide" | "rename" | "move_first" | "move_last";
+  targetMode?: "pre_defined" | "contains" | "not_contains" | "equals_to";
   actionValue: string;
   customTitle?: string;
 };
@@ -29,15 +30,34 @@ function encodeOperator(operator: string, groupIndex?: number) {
   return g > 0 ? `g${g}::${operator}` : operator;
 }
 
+function encodeActionValue(a: RuleActionInput) {
+  let val = a.actionValue;
+  if (a.actionType === "rename" && a.customTitle) {
+    val = `${val}:::${a.customTitle}`;
+  }
+  if (a.targetMode === "not_contains" || a.targetMode === "equals_to") {
+    return `@@${a.targetMode}@@${val}`;
+  }
+  return val;
+}
+
 function decodeAction<T extends { actionType: string; actionValue: string }>(a: T) {
   let actionValue = a.actionValue;
+  let targetMode: RuleActionInput["targetMode"] | undefined;
   let customTitle: string | undefined;
-  if (a.actionType === "rename" && a.actionValue.includes(":::")) {
-    const parts = a.actionValue.split(":::");
+
+  const modeMatch = /^@@(not_contains|equals_to)@@(.+)$/.exec(actionValue);
+  if (modeMatch) {
+    targetMode = modeMatch[1] as "not_contains" | "equals_to";
+    actionValue = modeMatch[2];
+  }
+
+  if (a.actionType === "rename" && actionValue.includes(":::")) {
+    const parts = actionValue.split(":::");
     actionValue = parts[0].trim();
     customTitle = parts.slice(1).join(":::").trim();
   }
-  return { ...a, actionValue, customTitle };
+  return { ...a, actionValue, targetMode, customTitle };
 }
 
 export async function getPaymentRules(shop: string) {
@@ -100,10 +120,7 @@ export async function createPaymentRule(data: {
       actions: {
         create: data.actions.map((a) => ({
           actionType: a.actionType,
-          actionValue:
-            a.actionType === "rename" && a.customTitle
-              ? `${a.actionValue}:::${a.customTitle}`
-              : a.actionValue,
+          actionValue: encodeActionValue(a),
         })),
       },
     },
@@ -146,10 +163,7 @@ export async function updatePaymentRule(
         actions: {
           create: data.actions.map((a) => ({
             actionType: a.actionType,
-            actionValue:
-              a.actionType === "rename" && a.customTitle
-                ? `${a.actionValue}:::${a.customTitle}`
-                : a.actionValue,
+            actionValue: encodeActionValue(a),
           })),
         },
       },

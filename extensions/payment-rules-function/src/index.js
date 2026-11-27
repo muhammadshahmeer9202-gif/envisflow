@@ -9,11 +9,21 @@ const NO_CHANGES = {
   operations: [],
 };
 
-function isPaymentMethodMatch(methodName, targetValue) {
+function isPaymentMethodMatch(methodName, targetValue, targetMode = "contains") {
   const m = String(methodName || "").toLowerCase().trim();
   const t = String(targetValue || "").toLowerCase().trim();
 
   if (!m || !t) return false;
+
+  if (targetMode === "equals_to") {
+    return m === t;
+  }
+
+  if (targetMode === "not_contains") {
+    return !m.includes(t);
+  }
+
+  // Default: pre_defined / contains
   if (m === t || m.includes(t) || t.includes(m)) return true;
 
   const mClean = m.replace(/[^a-z0-9]/g, "");
@@ -243,6 +253,11 @@ export function cartPaymentMethodsTransformRun(input) {
 
       const matchingMethods = paymentMethods.filter((m) =>
         isPaymentMethodMatch(m.name, targetVal)
+      );
+
+      const targetMode = String(action.targetMode || "contains");
+      const matchingMethods = paymentMethods.filter((m) =>
+        isPaymentMethodMatch(m.name, targetVal, targetMode)
       );
 
       for (const method of matchingMethods) {

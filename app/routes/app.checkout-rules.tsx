@@ -85,15 +85,15 @@ export async function action({ request }: ActionFunctionArgs) {
   const ruleType = String(formData.get("ruleType") || "min_order_total").trim();
 
   if (!isPro && existingCount >= 2) {
-    return { error: "Free Plan allows up to 2 rules. Upgrade to Pro ($9/mo) for unlimited rules." };
+    return { error: "Free Plan allows up to 2 rules. Upgrade to Pro ($4.99/mo) for unlimited rules." };
   }
 
   if (!isPro && ruleType === "block_po_box") {
-    return { error: "PO Box Blocking requires the Pro Plan ($9/mo)." };
+    return { error: "PO Box Blocking requires the Pro Plan ($4.99/mo)." };
   }
 
   if (!isEnterprise && (ruleType === "block_country" || ruleType === "custom_regex")) {
-    return { error: "Multi-Zone Country Blocking and Custom Regex Validation require the Enterprise Plan ($29/mo)." };
+    return { error: "Multi-Zone Country Blocking and Custom Regex Validation require the Enterprise Plan ($14.99/mo)." };
   }
 
   // 4. CREATE NEW RULE & SYNC
@@ -568,7 +568,7 @@ export default function CheckoutRules() {
             </div>
             <div className="cr-meter-sub">
               {isLimitReached
-                ? "Upgrade to Pro ($9/mo) for unlimited validation rules and PO Box blocking."
+                ? "Upgrade to Pro ($4.99/mo) for unlimited validation rules and PO Box blocking."
                 : "Upgrade anytime to unlock unlimited rules and PO Box blocking."}
             </div>
             <div className="cr-bar" role="progressbar" aria-valuemin={0} aria-valuemax={2} aria-valuenow={Math.min(rules.length, 2)}>
@@ -576,7 +576,7 @@ export default function CheckoutRules() {
             </div>
           </div>
           <Link to="/app/billing" className={`cr-btn ${isLimitReached ? "amber" : ""}`}>
-            Upgrade to Pro ($9/mo) <IconArrow />
+            Upgrade to Pro ($4.99/mo) <IconArrow />
           </Link>
         </div>
       )}
@@ -606,7 +606,7 @@ export default function CheckoutRules() {
           {!isEnterprise && (
             <small>
               {isPro ? "Need Custom Regex & Country Rules? " : "Want PO Box & Regex Blocking? "}
-              <Link to="/app/billing">{isPro ? "Upgrade to Enterprise ($29/mo)" : "Compare Plans"}</Link>
+              <Link to="/app/billing">{isPro ? "Upgrade to Enterprise ($14.99/mo)" : "Compare Plans"}</Link>
             </small>
           )}
         </div>
@@ -653,20 +653,20 @@ export default function CheckoutRules() {
               </span>
               <h4>
                 {isEnterpriseRuleLocked
-                  ? "Enterprise Exclusive Feature ($29/mo)"
+                  ? "Enterprise Exclusive Feature ($14.99/mo)"
                   : isLimitReached
                   ? "Free Plan Limit Reached (2/2 Rules)"
-                  : "Pro Plan Feature ($9/mo)"}
+                  : "Pro Plan Feature ($4.99/mo)"}
               </h4>
               <p>
                 {isEnterpriseRuleLocked
                   ? "Multi-Location Country Blocking and Custom Regex Address Validation are available exclusively on the Enterprise Plan."
                   : isLimitReached
-                  ? "You have reached the 2-rule limit on the Free Plan. Upgrade to Pro for unlimited validation rules."
+                  ? "You have reached the 2-rule limit on the Free Plan. Upgrade to Pro ($4.99/mo) for unlimited validation rules."
                   : "Blocking PO Box addresses requires the Pro plan."}
               </p>
               <Link to="/app/billing" className={`cr-btn ${isEnterpriseRuleLocked ? "dark" : ""}`}>
-                {isEnterpriseRuleLocked ? "Upgrade to Enterprise ($29/mo)" : "Upgrade to Pro ($9/mo)"} <IconArrow />
+                {isEnterpriseRuleLocked ? "Upgrade to Enterprise ($14.99/mo)" : "Upgrade to Pro ($4.99/mo)"} <IconArrow />
               </Link>
             </div>
           )}

@@ -81,7 +81,7 @@ const rowCard: React.CSSProperties = {
   display: "flex",
   gap: "10px",
   alignItems: "center",
-  padding: "10px 12px",
+  padding: "12px",
   border: "1px solid #e1e3e5",
   borderRadius: "8px",
   background: "#fff",
@@ -98,6 +98,7 @@ export default function PaymentRuleForm({
 
   const [ruleName, setRuleName] = useState(rule?.name ?? "");
   const [status, setStatus] = useState(rule?.status ?? true);
+  const [shippingDrafts, setShippingDrafts] = useState<Record<number, string>>({});
 
   const [conditions, setConditions] = useState<Condition[]>(
     rule?.conditions && rule.conditions.length > 0
@@ -124,6 +125,30 @@ export default function PaymentRuleForm({
 
   function updateAction(index: number, patch: Partial<RuleAction>) {
     setActions((prev) => prev.map((a, i) => (i === index ? { ...a, ...patch } : a)));
+  }
+
+  function getTags(val: string) {
+    return val
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+  }
+
+  function addShippingTag(condIndex: number, rawTag: string) {
+    const clean = rawTag.trim();
+    if (!clean) return;
+    const current = getTags(conditions[condIndex]?.value || "");
+    if (!current.some((t) => t.toLowerCase() === clean.toLowerCase())) {
+      updateCondition(condIndex, { value: [...current, clean].join(", ") });
+    }
+    setShippingDrafts((prev) => ({ ...prev, [condIndex]: "" }));
+  }
+
+  function removeShippingTag(condIndex: number, tagToRemove: string) {
+    const remaining = getTags(conditions[condIndex]?.value || "").filter(
+      (t) => t !== tagToRemove
+    );
+    updateCondition(condIndex, { value: remaining.join(", ") });
   }
 
   function addAndCondition(groupId: number) {
@@ -162,7 +187,7 @@ export default function PaymentRuleForm({
             </div>
           </div>
 
-          {/* Condition Groups (AND inside group, OR between groups) */}
+          {/* Condition Groups */}
           <div style={{ borderTop: "1px solid #f1f2f3", paddingTop: "18px" }}>
             <label style={{ display: "block", marginBottom: "4px", fontWeight: "600", fontSize: "14px" }}>
               When the following conditions are met:
@@ -185,83 +210,138 @@ export default function PaymentRuleForm({
                       </div>
                     )}
                     <div style={{ border: "1px solid #dfe3e8", borderRadius: "10px", padding: "14px", background: "#f9fafb", display: "flex", flexDirection: "column", gap: "10px" }}>
-                      {groupItems.map(({ c: condition, idx }) => (
-                        <div key={idx} style={rowCard}>
-                          <select
-                            value={condition.field}
-                            onChange={(e) => {
-                              const field = e.target.value as Condition["field"];
-                              updateCondition(idx, {
-                                field,
-                                operator: FIELD_OPERATORS[field][0].value,
-                                value: field === "shipping_method" ? "Standard" : "",
-                              });
-                            }}
-                            style={inputStyle}
-                          >
-                            <option value="shipping_method">Shipping method name (Popular)</option>
-                            <option value="cart_total">Cart Subtotal Amount</option>
-                            <option value="cart_quantity">Cart Item Quantity</option>
-                            <option value="country">Shipping / Billing Country</option>
-                          </select>
+                      {groupItems.map(({ c: condition, idx }) => {
+                        const tags = condition.field === "shipping_method" ? getTags(condition.value) : [];
 
-                          <select
-                            value={condition.operator}
-                            onChange={(e) => updateCondition(idx, { operator: e.target.value })}
-                            style={inputStyle}
-                          >
-                            {FIELD_OPERATORS[condition.field].map((op) => (
-                              <option key={op.value} value={op.value}>{op.label}</option>
-                            ))}
-                          </select>
+                        return (
+                          <div key={idx} style={rowCard}>
+                            <select
+                              value={condition.field}
+                              onChange={(e) => {
+                                const field = e.target.value as Condition["field"];
+                                updateCondition(idx, {
+                                  field,
+                                  operator: FIELD_OPERATORS[field][0].value,
+                                  value: field === "shipping_method" ? "Standard" : "",
+                                });
+                              }}
+                              style={inputStyle}
+                            >
+                              <option value="shipping_method">Shipping method name (Popular)</option>
+                              <option value="cart_total">Cart Subtotal Amount</option>
+                              <option value="cart_quantity">Cart Item Quantity</option>
+                              <option value="country">Shipping / Billing Country</option>
+                            </select>
 
-                          {condition.field === "shipping_method" ? (
-                            <input
-                              type="text"
-                              placeholder="e.g. Standard, Express, Free Delivery"
-                              value={condition.value}
-                              onChange={(e) => updateCondition(idx, { value: e.target.value })}
-                              style={{ ...inputStyle, flex: 1, minWidth: "180px" }}
-                            />
-                          ) : condition.field === "cart_total" ? (
-                            <input
-                              type="number"
-                              step="0.01"
-                              placeholder="Amount (e.g. 5000)"
-                              value={condition.value}
-                              onChange={(e) => updateCondition(idx, { value: e.target.value })}
-                              style={{ ...inputStyle, flex: 1, minWidth: "150px" }}
-                            />
-                          ) : condition.field === "cart_quantity" ? (
-                            <input
-                              type="number"
-                              step="1"
-                              min="1"
-                              placeholder="Items count (e.g. 3)"
-                              value={condition.value}
-                              onChange={(e) => updateCondition(idx, { value: e.target.value })}
-                              style={{ ...inputStyle, flex: 1, minWidth: "150px" }}
-                            />
-                          ) : (
-                            <input
-                              type="text"
-                              placeholder="Country codes (e.g. PK, US, AE)"
-                              value={condition.value}
-                              onChange={(e) => updateCondition(idx, { value: e.target.value.toUpperCase() })}
-                              style={{ ...inputStyle, flex: 1, minWidth: "150px" }}
-                            />
-                          )}
+                            <select
+                              value={condition.operator}
+                              onChange={(e) => updateCondition(idx, { operator: e.target.value })}
+                              style={inputStyle}
+                            >
+                              {FIELD_OPERATORS[condition.field].map((op) => (
+                                <option key={op.value} value={op.value}>{op.label}</option>
+                              ))}
+                            </select>
 
-                          <button
-                            type="button"
-                            onClick={() => setConditions((prev) => prev.filter((_, i) => i !== idx))}
-                            disabled={conditions.length === 1}
-                            style={{ border: "none", background: "transparent", color: conditions.length === 1 ? "#ccc" : "#d82c0d", cursor: conditions.length === 1 ? "not-allowed" : "pointer", fontSize: "18px", fontWeight: "700", padding: "0 6px" }}
-                          >
-                            ×
-                          </button>
-                        </div>
-                      ))}
+                            {condition.field === "shipping_method" ? (
+                              <div style={{ flex: "1 1 100%", display: "flex", flexDirection: "column", gap: "8px" }}>
+                                <div style={{ display: "flex", gap: "6px" }}>
+                                  <input
+                                    type="text"
+                                    placeholder="Type shipping method & press Enter (e.g. Cash on Delivery)"
+                                    value={shippingDrafts[idx] ?? ""}
+                                    onChange={(e) =>
+                                      setShippingDrafts((prev) => ({ ...prev, [idx]: e.target.value }))
+                                    }
+                                    onKeyDown={(e) => {
+                                      if (e.key === "Enter") {
+                                        e.preventDefault();
+                                        addShippingTag(idx, shippingDrafts[idx] ?? "");
+                                      }
+                                    }}
+                                    onBlur={() => addShippingTag(idx, shippingDrafts[idx] ?? "")}
+                                    style={{ ...inputStyle, flex: 1 }}
+                                  />
+                                  <button
+                                    type="button"
+                                    onClick={() => addShippingTag(idx, shippingDrafts[idx] ?? "")}
+                                    style={{ ...inputStyle, cursor: "pointer", fontWeight: "600", background: "#f4f6f8" }}
+                                  >
+                                    + Add
+                                  </button>
+                                </div>
+
+                                {tags.length > 0 && (
+                                  <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
+                                    {tags.map((tag) => (
+                                      <span
+                                        key={tag}
+                                        style={{
+                                          display: "inline-flex",
+                                          alignItems: "center",
+                                          gap: "6px",
+                                          background: "#e4e5e7",
+                                          color: "#202223",
+                                          padding: "4px 10px",
+                                          borderRadius: "6px",
+                                          fontSize: "12px",
+                                          fontWeight: "500",
+                                        }}
+                                      >
+                                        <span>{tag}</span>
+                                        <button
+                                          type="button"
+                                          onClick={() => removeShippingTag(idx, tag)}
+                                          style={{ border: "none", background: "transparent", cursor: "pointer", color: "#5c5f62", fontWeight: "700", padding: 0, fontSize: "13px", lineHeight: 1 }}
+                                          title="Remove tag"
+                                        >
+                                          ×
+                                        </button>
+                                      </span>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
+                            ) : condition.field === "cart_total" ? (
+                              <input
+                                type="number"
+                                step="0.01"
+                                placeholder="Amount (e.g. 5000)"
+                                value={condition.value}
+                                onChange={(e) => updateCondition(idx, { value: e.target.value })}
+                                style={{ ...inputStyle, flex: 1, minWidth: "150px" }}
+                              />
+                            ) : condition.field === "cart_quantity" ? (
+                              <input
+                                type="number"
+                                step="1"
+                                min="1"
+                                placeholder="Items count (e.g. 3)"
+                                value={condition.value}
+                                onChange={(e) => updateCondition(idx, { value: e.target.value })}
+                                style={{ ...inputStyle, flex: 1, minWidth: "150px" }}
+                              />
+                            ) : (
+                              <input
+                                type="text"
+                                placeholder="Country codes (e.g. PK, US, AE)"
+                                value={condition.value}
+                                onChange={(e) => updateCondition(idx, { value: e.target.value.toUpperCase() })}
+                                style={{ ...inputStyle, flex: 1, minWidth: "150px" }}
+                              />
+                            )}
+
+                            <button
+                              type="button"
+                              onClick={() => setConditions((prev) => prev.filter((_, i) => i !== idx))}
+                              disabled={conditions.length === 1}
+                              style={{ border: "none", background: "transparent", color: conditions.length === 1 ? "#ccc" : "#d82c0d", cursor: conditions.length === 1 ? "not-allowed" : "pointer", fontSize: "18px", fontWeight: "700", padding: "0 6px", marginLeft: "auto" }}
+                            >
+                              ×
+                            </button>
+                          </div>
+                        );
+                      })}
 
                       <div>
                         <button
@@ -286,7 +366,7 @@ export default function PaymentRuleForm({
                   type="button"
                   onClick={() => {
                     const idx = conditions.findIndex((c) => c.field === "shipping_method");
-                    if (idx >= 0) updateCondition(idx, { value: method });
+                    if (idx >= 0) addShippingTag(idx, method);
                     else setConditions((prev) => [...prev, { field: "shipping_method", operator: "is_one_of", value: method, groupIndex: 0 }]);
                   }}
                   style={{ background: "#f1f2f3", border: "none", borderRadius: "4px", padding: "3px 8px", fontSize: "11px", cursor: "pointer", color: "#202223" }}
@@ -307,12 +387,33 @@ export default function PaymentRuleForm({
             </div>
           </div>
 
-          {/* Actions */}
+          {/* Actions Section */}
           <div style={{ borderTop: "1px solid #f1f2f3", paddingTop: "18px" }}>
-            <label style={{ display: "block", marginBottom: "4px", fontWeight: "600", fontSize: "14px" }}>
-              Selected payment methods will be affected:
+            <label style={{ display: "block", marginBottom: "10px", fontWeight: "600", fontSize: "14px" }}>
+              Selected payment methods will be customized:
             </label>
-            <div style={{ display: "flex", flexDirection: "column", gap: "10px", marginTop: "10px" }}>
+
+            {/* Polaris Blue Info Banner */}
+            <div
+              style={{
+                background: "#eaf4ff",
+                border: "1px solid #b4d8fd",
+                color: "#0b4b75",
+                borderRadius: "8px",
+                padding: "10px 14px",
+                fontSize: "12px",
+                fontWeight: "500",
+                marginBottom: "12px",
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+              }}
+            >
+              <span>ℹ️</span>
+              <span>Payment methods matching the rules below will be hidden, renamed, or reordered at checkout.</span>
+            </div>
+
+            <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
               {actions.map((action, index) => {
                 const isPredefined = action.targetMode === "pre_defined";
                 return (

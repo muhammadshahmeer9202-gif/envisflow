@@ -9,20 +9,175 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   return { apiKey: process.env.SHOPIFY_API_KEY || "" };
 };
 
+/* -------------------------------------------------------------------------- */
+/*  Icons (inline SVG, same stroke style across the whole app)                */
+/* -------------------------------------------------------------------------- */
+
+const svgBase = (size: number) => ({
+  width: size,
+  height: size,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.9,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+});
+
+type P = { size?: number };
+
+const IconHome = ({ size = 17 }: P) => (
+  <svg {...svgBase(size)}>
+    <path d="M3.5 11.5L12 4l8.5 7.5" />
+    <path d="M5.5 10v9.5h13V10" />
+    <path d="M10 19.5v-5h4v5" />
+  </svg>
+);
+const IconCard = ({ size = 17 }: P) => (
+  <svg {...svgBase(size)}>
+    <rect x="2.5" y="5" width="19" height="14" rx="3" />
+    <path d="M2.5 10h19" />
+    <path d="M6.5 15h4" />
+  </svg>
+);
+const IconTruck = ({ size = 17 }: P) => (
+  <svg {...svgBase(size)}>
+    <path d="M2.5 6.5h11v10h-11z" />
+    <path d="M13.5 10h4l3 3v3.5h-7" />
+    <circle cx="7" cy="17.5" r="1.8" />
+    <circle cx="17" cy="17.5" r="1.8" />
+  </svg>
+);
+const IconShield = ({ size = 17 }: P) => (
+  <svg {...svgBase(size)}>
+    <path d="M12 3l7.5 3v5.5c0 4.5-3 8.2-7.5 9.5-4.5-1.3-7.5-5-7.5-9.5V6L12 3z" />
+    <path d="M8.8 12l2.2 2.2 4.2-4.4" />
+  </svg>
+);
+const IconChart = ({ size = 17 }: P) => (
+  <svg {...svgBase(size)}>
+    <path d="M4 20V10" />
+    <path d="M10 20V4" />
+    <path d="M16 20v-7" />
+    <path d="M22 20H2" />
+  </svg>
+);
+const IconWallet = ({ size = 17 }: P) => (
+  <svg {...svgBase(size)}>
+    <path d="M4 7.5A2.5 2.5 0 016.5 5H18v3" />
+    <path d="M4 7.5V17a2.5 2.5 0 002.5 2.5H20V8H6.5A2.5 2.5 0 014 5.5" />
+    <circle cx="16" cy="13.5" r="1.2" fill="currentColor" stroke="none" />
+  </svg>
+);
+const IconSettings = ({ size = 17 }: P) => (
+  <svg {...svgBase(size)}>
+    <path d="M4 7h10" />
+    <path d="M18 7h2" />
+    <circle cx="16" cy="7" r="2" />
+    <path d="M4 17h2" />
+    <path d="M10 17h10" />
+    <circle cx="8" cy="17" r="2" />
+  </svg>
+);
+const IconBook = ({ size = 17 }: P) => (
+  <svg {...svgBase(size)}>
+    <path d="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 004 21.5v-16z" />
+    <path d="M4 21.5A2.5 2.5 0 016.5 19H20" />
+    <path d="M9 8h7" />
+  </svg>
+);
+
+/* -------------------------------------------------------------------------- */
+/*  Styles                                                                    */
+/* -------------------------------------------------------------------------- */
+
+const css = `
+.nv-shell {
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #202223;
+  min-height: 100vh;
+  background-color: #f4f6f5;
+  -webkit-font-smoothing: antialiased;
+}
+.nv-shell *, .nv-shell *::before, .nv-shell *::after { box-sizing: border-box; }
+
+.nv-bar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid #e4e9e7;
+  box-shadow: 0 1px 2px rgba(16, 24, 20, 0.04), 0 8px 24px -18px rgba(16, 24, 20, 0.25);
+  padding: 10px 24px;
+  margin-bottom: 22px;
+}
+.nv-inner {
+  max-width: 1180px; margin: 0 auto;
+  display: flex; align-items: center; gap: 4px;
+  overflow-x: auto; scrollbar-width: none;
+}
+.nv-inner::-webkit-scrollbar { display: none; }
+
+.nv-link {
+  position: relative; flex: none;
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 6px 14px 6px 7px; border-radius: 12px;
+  font-size: 13px; font-weight: 600; letter-spacing: -0.1px; white-space: nowrap; text-decoration: none;
+  color: #5b6865; background: transparent;
+  transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+.nv-link:hover { background: #f1f5f3; color: #0f1a17; }
+.nv-link:hover .nv-ico { color: #008060; background: #e5f6ec; }
+.nv-link:active { transform: scale(.98); }
+.nv-link:focus-visible { outline: 3px solid rgba(0, 128, 96, 0.45); outline-offset: 2px; }
+
+.nv-ico {
+  width: 30px; height: 30px; border-radius: 9px; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #7a8784; background: #f1f4f3;
+  transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+}
+
+.nv-link.active { color: #00573f; font-weight: 800; background: #e9f7f0; }
+.nv-link.active .nv-ico {
+  color: #fff;
+  background: linear-gradient(145deg, #0a9a76, #00634a);
+  box-shadow: 0 6px 12px -6px rgba(0, 128, 96, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.nv-link.active::after {
+  content: ""; position: absolute; left: 50%; bottom: -11px; transform: translateX(-50%);
+  width: 22px; height: 3px; border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, #0a9a76, #008060);
+}
+
+.nv-content { padding-bottom: 40px; }
+
+@media (max-width: 640px) {
+  .nv-bar { padding: 8px 12px; }
+  .nv-link { padding-right: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .nv-shell * { transition: none !important; } }
+`;
+
+/* -------------------------------------------------------------------------- */
+/*  Component                                                                 */
+/* -------------------------------------------------------------------------- */
+
 export default function App() {
   const { apiKey } = useLoaderData<typeof loader>();
   const location = useLocation();
   const currentPath = location.pathname;
 
   const navItems = [
-    { label: "Home", path: "/app", icon: "🏠" },
-    { label: "Payment Rules", path: "/app/payment-rules", icon: "💳" },
-    { label: "Shipping Rules", path: "/app/shipping-rules", icon: "🚚" },
-    { label: "Checkout Rules", path: "/app/checkout-rules", icon: "🛡️" },
-    { label: "Analytics", path: "/app/analytics", icon: "📊" },
-    { label: "Billing", path: "/app/billing", icon: "💰" },
-    { label: "Settings", path: "/app/settings", icon: "⚙️" },
-    { label: "Guide", path: "/app/guide", icon: "📘" },
+    { label: "Home", path: "/app", icon: <IconHome /> },
+    { label: "Payment Rules", path: "/app/payment-rules", icon: <IconCard /> },
+    { label: "Shipping Rules", path: "/app/shipping-rules", icon: <IconTruck /> },
+    { label: "Checkout Rules", path: "/app/checkout-rules", icon: <IconShield /> },
+    { label: "Analytics", path: "/app/analytics", icon: <IconChart /> },
+    { label: "Billing", path: "/app/billing", icon: <IconWallet /> },
+    { label: "Settings", path: "/app/settings", icon: <IconSettings /> },
+    { label: "Guide", path: "/app/guide", icon: <IconBook /> },
   ];
 
   return (
@@ -39,35 +194,13 @@ export default function App() {
         <Link to="/app/guide">Guide</Link>
       </ui-nav-menu>
 
-      {/* Global Polaris Container */}
-      <div
-        style={{
-          fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
-          color: "#202223",
-          minHeight: "100vh",
-          backgroundColor: "#f6f6f7",
-        }}
-      >
-        {/* Sleek Top Navigation Bar */}
-        <div
-          style={{
-            background: "#ffffff",
-            borderBottom: "1px solid #e1e3e5",
-            padding: "8px 24px",
-            marginBottom: "20px",
-            boxShadow: "0 1px 3px rgba(0,0,0,0.03)",
-          }}
-        >
-          <div
-            style={{
-              maxWidth: "1150px",
-              margin: "0 auto",
-              display: "flex",
-              alignItems: "center",
-              gap: "6px",
-              overflowX: "auto",
-            }}
-          >
+      <style>{css}</style>
+
+      {/* Global Container */}
+      <div className="nv-shell">
+        {/* Top Navigation Bar */}
+        <nav className="nv-bar" aria-label="Main navigation">
+          <div className="nv-inner">
             {navItems.map((item) => {
               const isActive =
                 item.path === "/app"
@@ -78,31 +211,19 @@ export default function App() {
                 <Link
                   key={item.path}
                   to={item.path}
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "6px",
-                    padding: "8px 14px",
-                    borderRadius: "8px",
-                    textDecoration: "none",
-                    fontSize: "13px",
-                    fontWeight: isActive ? "700" : "500",
-                    color: isActive ? "#008060" : "#5c5f62",
-                    background: isActive ? "#e3f1df" : "transparent",
-                    transition: "all 0.15s ease",
-                    whiteSpace: "nowrap",
-                  }}
+                  className={`nv-link ${isActive ? "active" : ""}`}
+                  aria-current={isActive ? "page" : undefined}
                 >
-                  <span style={{ fontSize: "14px" }}>{item.icon}</span>
+                  <span className="nv-ico">{item.icon}</span>
                   <span>{item.label}</span>
                 </Link>
               );
             })}
           </div>
-        </div>
+        </nav>
 
         {/* Page Content */}
-        <div style={{ paddingBottom: "40px" }}>
+        <div className="nv-content">
           <Outlet />
         </div>
       </div>

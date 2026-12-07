@@ -218,7 +218,10 @@ export function cartPaymentMethodsTransformRun(input) {
   rules.sort((a, b) => (a.priority || 1) - (b.priority || 1));
 
   const cartTotal = Number.parseFloat(input?.cart?.cost?.totalAmount?.amount ?? "0.0");
-  const cartQuantity = Number(input?.cart?.totalQuantity ?? 0);
+  const cartQuantity = (input?.cart?.lines ?? []).reduce(
+    (sum, line) => sum + Number(line?.quantity ?? 0),
+    0
+  );
 
   const country =
     input?.cart?.deliveryGroups?.find((group) => group.deliveryAddress?.countryCode)
@@ -250,10 +253,6 @@ export function cartPaymentMethodsTransformRun(input) {
         targetVal = parts[0].trim();
         if (!newName) newName = parts.slice(1).join(":::").trim();
       }
-
-      const matchingMethods = paymentMethods.filter((m) =>
-        isPaymentMethodMatch(m.name, targetVal)
-      );
 
       const targetMode = String(action.targetMode || "contains");
       const matchingMethods = paymentMethods.filter((m) =>

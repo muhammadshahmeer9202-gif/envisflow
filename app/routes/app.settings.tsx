@@ -17,14 +17,17 @@ async function syncPaymentRulesLocal(admin: any, shop: string) {
     .map((r) => ({
       id: r.id,
       priority: r.priority,
-      conditions: r.conditions.map((c) => ({
+      conditions: r.conditions.map((c: any) => ({
         field: c.field,
         operator: c.operator,
         value: c.value,
+        groupIndex: c.groupIndex ?? 0,
       })),
-      actions: r.actions.map((a) => ({
+      actions: r.actions.map((a: any) => ({
         actionType: a.actionType,
         actionValue: a.actionValue,
+        customTitle: a.customTitle || undefined,
+        targetMode: a.targetMode || undefined,
       })),
     }));
 
@@ -72,11 +75,10 @@ export async function loader({ request }: LoaderFunctionArgs) {
     shopDomain: session.shop,
     shopName: shop?.name || session.shop.split(".")[0],
     plan:
-  !shop?.plan ||
-  shop.plan.toLowerCase() === "starter" ||
-  shop.plan.toLowerCase() === "free plan"
-    ? "Free"
-    : shop.plan,
+      !shop?.plan ||
+      ["starter", "free plan", "free"].includes(shop.plan.toLowerCase())
+        ? "Free"
+        : shop.plan,
   };
 }
 
@@ -396,13 +398,13 @@ export default function Settings() {
         </div>
 
         <div className="st-id">
-         <span className="st-avatar" style={{ overflow: "hidden", padding: 0 }}>
-        <img
-          src="/logo.jpg"
-          alt="Envisflow"
-          style={{ width: "100%", height: "100%", objectFit: "cover", transform: "scale(1.22)" }}
-        />
-      </span>
+          <span className="st-avatar" style={{ overflow: "hidden", padding: 0 }}>
+            <img
+              src="/logo.jpg"
+              alt="Envisflow"
+              style={{ width: "100%", height: "100%", objectFit: "cover", transform: "scale(1.22)" }}
+            />
+          </span>
           <div>
             <b>{shopName}</b>
             <span>{shopDomain}</span>

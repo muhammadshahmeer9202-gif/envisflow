@@ -5,7 +5,7 @@ import prisma from "../db.server";
 import { getPaymentRules, deletePaymentRule } from "../models/payment.server";
 
 const FUNCTION_HANDLE = "payment-rules-function";
-const CUSTOMIZATION_TITLE = "PayFlow Payment Rules";
+const CUSTOMIZATION_TITLE = "Envisflow Payment Rules";
 const METAFIELD_NAMESPACE = "$app:payment-rules-function";
 const METAFIELD_KEY = "function-configuration";
 
@@ -32,7 +32,10 @@ async function syncPaymentRulesMetafield(admin: any, shop: string) {
       );
       const listJson = await listRes.json();
       const existing = listJson?.data?.paymentCustomizations?.nodes?.find(
-        (n: any) => n.title === CUSTOMIZATION_TITLE || n.title?.toLowerCase().includes("payflow")
+        (n: any) =>
+          n.title === CUSTOMIZATION_TITLE ||
+          n.title?.toLowerCase().includes("envisflow") ||
+          n.title?.toLowerCase().includes("payflow")
       );
 
       if (existing?.id) {
@@ -53,14 +56,17 @@ async function syncPaymentRulesMetafield(admin: any, shop: string) {
       .map((r) => ({
         id: r.id,
         priority: r.priority,
-        conditions: r.conditions.map((c) => ({
+        conditions: r.conditions.map((c: any) => ({
           field: c.field,
           operator: c.operator,
           value: c.value,
+          groupIndex: c.groupIndex ?? 0,
         })),
-        actions: r.actions.map((a) => ({
+        actions: r.actions.map((a: any) => ({
           actionType: a.actionType,
           actionValue: a.actionValue,
+          customTitle: a.customTitle || undefined,
+          targetMode: a.targetMode || undefined,
         })),
       }));
 
@@ -114,7 +120,9 @@ export async function loader({ request }: LoaderFunctionArgs) {
   ]);
 
   const rawPlan = shopRecord?.plan || "Free";
-  const currentPlan = rawPlan.toLowerCase() === "starter" ? "Free" : rawPlan;
+  const currentPlan = ["starter", "free plan", "free"].includes(rawPlan.toLowerCase())
+    ? "Free"
+    : rawPlan;
   const isPro = currentPlan.toLowerCase() === "pro" || currentPlan.toLowerCase() === "enterprise";
 
   return { rules, currentPlan, isPro };

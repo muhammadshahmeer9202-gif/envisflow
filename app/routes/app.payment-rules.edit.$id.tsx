@@ -11,7 +11,7 @@ import {
   type RuleActionInput,
 } from "../models/payment.server";
 
-const CUSTOMIZATION_TITLE = "PayFlow Payment Rules";
+const CUSTOMIZATION_TITLE = "Envisflow Payment Rules";
 const METAFIELD_NAMESPACE = "$app:payment-rules-function";
 const METAFIELD_KEY = "function-configuration";
 
@@ -37,7 +37,10 @@ async function syncPaymentRulesMetafield(admin: any, shop: string) {
       );
       const listJson = await listRes.json();
       const existing = listJson?.data?.paymentCustomizations?.nodes?.find(
-        (n: any) => n.title === CUSTOMIZATION_TITLE || n.title?.toLowerCase().includes("payflow")
+        (n: any) =>
+          n.title === CUSTOMIZATION_TITLE ||
+          n.title?.toLowerCase().includes("envisflow") ||
+          n.title?.toLowerCase().includes("payflow")
       );
 
       if (existing?.id) {
@@ -68,6 +71,7 @@ async function syncPaymentRulesMetafield(admin: any, shop: string) {
           actionType: a.actionType,
           actionValue: a.actionValue,
           customTitle: a.customTitle || undefined,
+          targetMode: a.targetMode || undefined,
         })),
       }));
 
@@ -137,6 +141,7 @@ function parseConditions(raw: FormDataEntryValue | null): RuleCondition[] {
     return [];
   }
 }
+
 function parseActions(raw: FormDataEntryValue | null): RuleActionInput[] {
   if (!raw) return [];
   try {
@@ -153,6 +158,7 @@ function parseActions(raw: FormDataEntryValue | null): RuleActionInput[] {
             : "hide",
         actionValue: String(a.actionValue || ""),
         customTitle: a.customTitle ? String(a.customTitle) : undefined,
+        targetMode: a.targetMode ? String(a.targetMode) : undefined,
       }));
   } catch {
     return [];

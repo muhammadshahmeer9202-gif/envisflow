@@ -123,6 +123,7 @@ async function syncPaymentRulesLocal(admin: any, shop: string) {
           actionType: a.actionType,
           actionValue: a.actionValue,
           customTitle: a.customTitle || undefined,
+          targetMode: a.targetMode || undefined,
         })),
       }));
 
@@ -209,6 +210,7 @@ function parseActions(raw: FormDataEntryValue | null): RuleActionInput[] {
             : "hide",
         actionValue: String(a.actionValue || ""),
         customTitle: a.customTitle ? String(a.customTitle) : undefined,
+        targetMode: a.targetMode ? String(a.targetMode) : undefined,
       }));
   } catch {
     return [];

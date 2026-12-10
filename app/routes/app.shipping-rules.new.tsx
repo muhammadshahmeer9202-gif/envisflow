@@ -129,8 +129,8 @@ const IconBolt = ({ size = 18 }: P) => (
 
 const css = `
 .sn-root {
-  --ink: #0f1a17; --text: #1f2a27; --muted: #667370; --line: #e4e9e7; --soft: #f5f8f7;
-  --brand: #008060; --brand-d: #00624a; --amber: #c58b00;
+  --ink: #09090b; --text: #18181b; --muted: #52525b; --line: #e4e4e7; --soft: #f4f4f5;
+  --brand: #ca8a04; --brand-d: #a16207;
   font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
   color: var(--text);
   max-width: 880px; margin: 0 auto; padding: 8px 24px 56px;
@@ -142,31 +142,32 @@ const css = `
 .sn-back {
   display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 10px; margin-bottom: 18px;
   font-size: 13px; font-weight: 700; color: var(--text); background: #fff; border: 1px solid var(--line);
-  box-shadow: 0 1px 2px rgba(16,24,20,.04); transition: all .15s ease; animation: sn-rise .4s ease both;
+  box-shadow: 0 1px 2px rgba(9,9,11,.04); transition: all .15s ease; animation: sn-rise .4s ease both;
 }
-.sn-back:hover { color: var(--brand); border-color: var(--brand); background: #f3fbf8; transform: translateX(-2px); }
+.sn-back:hover { color: var(--brand-d); border-color: var(--brand); background: #fefce8; transform: translateX(-2px); }
 
 .sn-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; animation: sn-rise .5s ease both; }
 .sn-header-icon {
-  width: 54px; height: 54px; border-radius: 16px; flex: none; color: #fff; display: inline-flex; align-items: center; justify-content: center;
-  background: linear-gradient(145deg, #e0a416, #a36f00); box-shadow: 0 12px 20px -10px rgba(197,139,0,.8), inset 0 1px 0 rgba(255,255,255,.3);
+  width: 54px; height: 54px; border-radius: 16px; flex: none; color: #facc15; display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(145deg, #18181b, #09090b); border: 1px solid rgba(250,204,21,.28);
+  box-shadow: 0 12px 20px -10px rgba(9,9,11,.65), inset 0 1px 0 rgba(255,255,255,.12);
 }
-.sn-eyebrow { display: inline-block; margin-bottom: 4px; font-size: 11px; font-weight: 800; letter-spacing: .9px; color: var(--amber); }
+.sn-eyebrow { display: inline-block; margin-bottom: 4px; font-size: 11px; font-weight: 800; letter-spacing: .9px; color: var(--brand-d); }
 .sn-header h1 { margin: 0 0 4px; font-size: 26px; font-weight: 800; letter-spacing: -.6px; color: var(--ink); }
 .sn-header p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
 
 .sn-tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-bottom: 22px; }
 .sn-tip {
   display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-radius: 14px;
-  background: linear-gradient(180deg, #fffdf7, #fff); border: 1px solid #f1e3bd; animation: sn-rise .55s ease both;
+  background: linear-gradient(180deg, #fefce8, #fff); border: 1px solid #fde047; animation: sn-rise .55s ease both;
 }
-.sn-tip-icon { width: 34px; height: 34px; border-radius: 10px; flex: none; display: inline-flex; align-items: center; justify-content: center; color: var(--amber); background: #fff3d6; }
+.sn-tip-icon { width: 34px; height: 34px; border-radius: 10px; flex: none; display: inline-flex; align-items: center; justify-content: center; color: var(--brand-d); background: #fef9c3; }
 .sn-tip b { display: block; font-size: 13px; font-weight: 800; color: var(--ink); }
 .sn-tip span { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
 
 .sn-form { animation: sn-rise .6s ease both; }
 
-.sn-root a:focus-visible { outline: 3px solid rgba(0,128,96,.45); outline-offset: 2px; }
+.sn-root a:focus-visible { outline: 3px solid rgba(250,204,21,.6); outline-offset: 2px; }
 
 @keyframes sn-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (max-width: 640px) {

@@ -210,24 +210,112 @@ export async function action({ params, request }: ActionFunctionArgs) {
   return redirect("/app/payment-rules");
 }
 
+/* -------------------------------------------------------------------------- */
+/*  Icons                                                                     */
+/* -------------------------------------------------------------------------- */
+
+const svgBase = (size: number) => ({
+  width: size,
+  height: size,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.9,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+});
+
+type P = { size?: number };
+
+const IconCard = ({ size = 26 }: P) => (
+  <svg {...svgBase(size)}>
+    <rect x="2.5" y="5" width="19" height="14" rx="3" />
+    <path d="M2.5 10h19" />
+    <path d="M6.5 15h4" />
+  </svg>
+);
+const IconBack = ({ size = 15 }: P) => (
+  <svg {...svgBase(size)} strokeWidth={2.2}>
+    <path d="M19 12H5" />
+    <path d="M11 6l-6 6 6 6" />
+  </svg>
+);
+
+/* -------------------------------------------------------------------------- */
+/*  Styles                                                                    */
+/* -------------------------------------------------------------------------- */
+
+const css = `
+.pe-root {
+  --ink: #09090b; --text: #18181b; --muted: #52525b; --line: #e4e4e7;
+  --brand: #ca8a04; --brand-d: #a16207;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  max-width: 920px; margin: 0 auto; padding: 8px 24px 56px;
+  -webkit-font-smoothing: antialiased;
+}
+.pe-root *, .pe-root *::before, .pe-root *::after { box-sizing: border-box; }
+.pe-root a { text-decoration: none; }
+
+.pe-back {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 10px; margin-bottom: 18px;
+  font-size: 13px; font-weight: 700; color: var(--text); background: #fff; border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgba(9,9,11,.04); transition: all .15s ease; animation: pe-rise .4s ease both;
+}
+.pe-back:hover { color: var(--brand-d); border-color: var(--brand); background: #fefce8; transform: translateX(-2px); }
+
+.pe-header { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; animation: pe-rise .5s ease both; }
+.pe-header-icon {
+  width: 54px; height: 54px; border-radius: 16px; flex: none; color: #facc15; display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(145deg, #18181b, #09090b); border: 1px solid rgba(250,204,21,.28);
+  box-shadow: 0 12px 20px -10px rgba(9,9,11,.65), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.pe-eyebrow { display: inline-block; margin-bottom: 4px; font-size: 11px; font-weight: 800; letter-spacing: .9px; color: var(--brand-d); }
+.pe-header h1 { margin: 0 0 4px; font-size: 26px; font-weight: 800; letter-spacing: -.6px; color: var(--ink); }
+.pe-header p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+
+.pe-form { animation: pe-rise .55s ease both; }
+.pe-root a:focus-visible { outline: 3px solid rgba(250,204,21,.6); outline-offset: 2px; }
+
+@keyframes pe-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (max-width: 640px) {
+  .pe-root { padding: 4px 14px 40px; }
+  .pe-header h1 { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .pe-root * { animation: none !important; transition: none !important; } }
+`;
+
 export default function EditPaymentRule() {
   const { rule } = useLoaderData<typeof loader>();
   const actionData = useActionData<typeof action>();
 
   return (
-    <div style={{ maxWidth: "900px", margin: "0 auto", padding: "0 24px", fontFamily: "system-ui, -apple-system, sans-serif" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px" }}>
-        <h1 style={{ fontSize: "24px", fontWeight: "700", margin: 0, color: "#202223" }}>Edit Payment Rule</h1>
-        <Link to="/app/payment-rules" style={{ color: "#006f5c", fontSize: "13px", fontWeight: "600", textDecoration: "none" }}>
-          ← Back to Payment Rules
-        </Link>
-      </div>
+    <div className="pe-root">
+      <style>{css}</style>
 
-      <PaymentRuleForm
-        rule={rule as any}
-        submitLabel="Update Rule"
-        error={actionData?.error}
-      />
+      <Link to="/app/payment-rules" className="pe-back">
+        <IconBack /> Back to Payment Rules
+      </Link>
+
+      <header className="pe-header">
+        <span className="pe-header-icon">
+          <IconCard />
+        </span>
+        <div>
+          <span className="pe-eyebrow">EDIT RULE</span>
+          <h1>Edit Payment Rule</h1>
+          <p>Update conditions, actions, and priority for &ldquo;{rule.name}&rdquo;.</p>
+        </div>
+      </header>
+
+      <div className="pe-form">
+        <PaymentRuleForm
+          rule={rule as any}
+          submitLabel="Update Rule"
+          error={actionData?.error}
+        />
+      </div>
     </div>
   );
 }

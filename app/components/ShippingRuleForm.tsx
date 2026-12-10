@@ -29,19 +29,22 @@ interface Props {
 
 const inputStyle: React.CSSProperties = {
   width: "100%",
-  padding: "10px",
-  border: "1px solid #c4cdd5",
-  borderRadius: "6px",
+  padding: "10px 12px",
+  border: "1px solid #d4d4d8",
+  borderRadius: "8px",
   background: "#fff",
+  color: "#18181b",
   fontSize: "14px",
+  boxSizing: "border-box",
 };
 
 const cardStyle: React.CSSProperties = {
   background: "#fff",
-  border: "1px solid #e1e3e5",
-  borderRadius: "10px",
-  padding: "20px",
+  border: "1px solid #e4e4e7",
+  borderRadius: "16px",
+  padding: "24px",
   marginBottom: "20px",
+  boxShadow: "0 1px 3px rgba(9,9,11,0.05)",
 };
 
 export default function ShippingRuleForm({
@@ -96,15 +99,18 @@ export default function ShippingRuleForm({
   }
 
   return (
-    <Form method="post" style={{ maxWidth: "800px", margin: "0 auto" }}>
+    <Form method="post" style={{ maxWidth: "880px", margin: "0 auto" }}>
       {error && (
         <div
           style={{
-            background: "#ffebe6",
-            color: "#d82c0d",
-            padding: "12px",
-            borderRadius: "8px",
+            background: "#fdeeea",
+            color: "#b3301d",
+            border: "1px solid #f6cdc5",
+            padding: "12px 16px",
+            borderRadius: "10px",
             marginBottom: "20px",
+            fontWeight: "600",
+            fontSize: "13px",
           }}
         >
           {error}
@@ -113,10 +119,10 @@ export default function ShippingRuleForm({
 
       {/* Basic Details */}
       <div style={cardStyle}>
-        <h3 style={{ marginTop: 0, marginBottom: "16px" }}>Rule Details</h3>
+        <h3 style={{ marginTop: 0, marginBottom: "16px", fontSize: "16px", fontWeight: "800", color: "#09090b" }}>Rule Details</h3>
         <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: "16px", marginBottom: "16px" }}>
           <div>
-            <label style={{ display: "block", fontWeight: "500", marginBottom: "6px" }}>
+            <label style={{ display: "block", fontWeight: "700", fontSize: "13px", color: "#09090b", marginBottom: "6px" }}>
               Rule Name
             </label>
             <input
@@ -129,7 +135,7 @@ export default function ShippingRuleForm({
             />
           </div>
           <div>
-            <label style={{ display: "block", fontWeight: "500", marginBottom: "6px" }}>
+            <label style={{ display: "block", fontWeight: "700", fontSize: "13px", color: "#09090b", marginBottom: "6px" }}>
               Priority (1 = Highest)
             </label>
             <input
@@ -148,9 +154,9 @@ export default function ShippingRuleForm({
             name="status"
             id="status"
             defaultChecked={rule?.status ?? true}
-            style={{ width: "18px", height: "18px", marginRight: "10px" }}
+            style={{ width: "18px", height: "18px", marginRight: "10px", accentColor: "#ca8a04", cursor: "pointer" }}
           />
-          <label htmlFor="status" style={{ fontWeight: "500", cursor: "pointer" }}>
+          <label htmlFor="status" style={{ fontWeight: "600", fontSize: "13.5px", color: "#18181b", cursor: "pointer" }}>
             Enable this rule
           </label>
         </div>
@@ -159,11 +165,11 @@ export default function ShippingRuleForm({
       {/* Conditions */}
       <div style={cardStyle}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px" }}>
-          <h3 style={{ margin: 0 }}>Conditions (When to apply)</h3>
+          <h3 style={{ margin: 0, fontSize: "16px", fontWeight: "800", color: "#09090b" }}>Conditions (When to apply)</h3>
           <button
             type="button"
             onClick={addCondition}
-            style={{ background: "#f1f2f3", border: "1px solid #ccc", padding: "6px 12px", borderRadius: "6px", cursor: "pointer" }}
+            style={{ background: "#fefce8", border: "1px dashed #ca8a04", color: "#a16207", fontWeight: "700", fontSize: "12px", padding: "7px 14px", borderRadius: "8px", cursor: "pointer" }}
           >
             + Add Condition
           </button>
@@ -179,8 +185,9 @@ export default function ShippingRuleForm({
               alignItems: "center",
               marginBottom: "12px",
               background: "#fafafa",
+              border: "1px solid #e4e4e7",
               padding: "12px",
-              borderRadius: "6px",
+              borderRadius: "10px",
             }}
           >
             <select
@@ -231,7 +238,7 @@ export default function ShippingRuleForm({
               <button
                 type="button"
                 onClick={() => removeCondition(i)}
-                style={{ background: "transparent", border: "none", color: "#d82c0d", cursor: "pointer", fontWeight: "bold" }}
+                style={{ background: "transparent", border: "none", color: "#d6402b", cursor: "pointer", fontWeight: "bold", fontSize: "16px" }}
               >
                 ✕
               </button>
@@ -243,11 +250,11 @@ export default function ShippingRuleForm({
       {/* Actions */}
       <div style={cardStyle}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px" }}>
-          <h3 style={{ margin: 0 }}>Actions (What to do with shipping rates)</h3>
+          <h3 style={{ margin: 0, fontSize: "16px", fontWeight: "800", color: "#09090b" }}>Actions (What to do with shipping rates)</h3>
           <button
             type="button"
             onClick={addAction}
-            style={{ background: "#f1f2f3", border: "1px solid #ccc", padding: "6px 12px", borderRadius: "6px", cursor: "pointer" }}
+            style={{ background: "#fefce8", border: "1px dashed #ca8a04", color: "#a16207", fontWeight: "700", fontSize: "12px", padding: "7px 14px", borderRadius: "8px", cursor: "pointer" }}
           >
             + Add Action
           </button>
@@ -258,8 +265,9 @@ export default function ShippingRuleForm({
             key={i}
             style={{
               background: "#fafafa",
+              border: "1px solid #e4e4e7",
               padding: "14px",
-              borderRadius: "6px",
+              borderRadius: "10px",
               marginBottom: "12px",
             }}
           >
@@ -287,7 +295,7 @@ export default function ShippingRuleForm({
                 <button
                   type="button"
                   onClick={() => removeAction(i)}
-                  style={{ background: "transparent", border: "none", color: "#d82c0d", cursor: "pointer", fontWeight: "bold" }}
+                  style={{ background: "transparent", border: "none", color: "#d6402b", cursor: "pointer", fontWeight: "bold", fontSize: "16px" }}
                 >
                   ✕
                 </button>
@@ -301,7 +309,7 @@ export default function ShippingRuleForm({
                   value={a.customTitle || ""}
                   onChange={(e) => updateAction(i, { customTitle: e.target.value })}
                   placeholder="New display title (e.g. Free Standard Delivery)"
-                  style={inputStyle}
+                  style={{ ...inputStyle, borderColor: "#ca8a04" }}
                 />
               </div>
             )}
@@ -316,12 +324,14 @@ export default function ShippingRuleForm({
         <Link
           to="/app/shipping-rules"
           style={{
-            background: "#f1f2f3",
-            color: "#202223",
-            padding: "10px 20px",
-            borderRadius: "6px",
+            background: "#f4f4f5",
+            color: "#18181b",
+            border: "1px solid #e4e4e7",
+            padding: "11px 20px",
+            borderRadius: "10px",
             textDecoration: "none",
-            fontWeight: "500",
+            fontWeight: "700",
+            fontSize: "13.5px",
           }}
         >
           Cancel
@@ -329,12 +339,14 @@ export default function ShippingRuleForm({
         <button
           type="submit"
           style={{
-            background: "#008060",
-            color: "#fff",
+            background: "linear-gradient(180deg, #fde047, #facc15)",
+            color: "#09090b",
             border: "none",
-            padding: "10px 24px",
-            borderRadius: "6px",
-            fontWeight: "500",
+            padding: "11px 24px",
+            borderRadius: "10px",
+            fontWeight: "800",
+            fontSize: "13.5px",
+            boxShadow: "0 8px 16px -8px rgba(202,138,4,0.55)",
             cursor: "pointer",
           }}
         >

@@ -70,10 +70,11 @@ const FIELD_OPERATORS: Record<Condition["field"], { value: string; label: string
 
 const inputStyle: React.CSSProperties = {
   padding: "9px 12px",
-  border: "1px solid #c4cdd5",
-  borderRadius: "6px",
+  border: "1px solid #d4d4d8",
+  borderRadius: "8px",
   fontSize: "13px",
   background: "#fff",
+  color: "#18181b",
   boxSizing: "border-box",
 };
 
@@ -82,8 +83,8 @@ const rowCard: React.CSSProperties = {
   gap: "10px",
   alignItems: "center",
   padding: "12px",
-  border: "1px solid #e1e3e5",
-  borderRadius: "8px",
+  border: "1px solid #e4e4e7",
+  borderRadius: "10px",
   background: "#fff",
   flexWrap: "wrap",
 };
@@ -169,30 +170,49 @@ export default function PaymentRuleForm({
   return (
     <Form method="post">
       <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: "24px", alignItems: "start" }}>
-        <div style={{ background: "#fff", border: "1px solid #e1e3e5", borderRadius: "10px", padding: "24px", boxShadow: "0 1px 3px rgba(0,0,0,0.05)", display: "flex", flexDirection: "column", gap: "20px" }}>
+        <div
+          style={{
+            background: "#fff",
+            border: "1px solid #e4e4e7",
+            borderRadius: "16px",
+            padding: "24px",
+            boxShadow: "0 1px 3px rgba(9,9,11,0.05)",
+            display: "flex",
+            flexDirection: "column",
+            gap: "20px",
+          }}
+        >
           {error && (
-            <div style={{ background: "#ffebe6", color: "#d82c0d", padding: "12px 16px", borderRadius: "8px", fontWeight: "600", fontSize: "13px" }}>
+            <div style={{ background: "#fdeeea", color: "#b3301d", border: "1px solid #f6cdc5", padding: "12px 16px", borderRadius: "10px", fontWeight: "600", fontSize: "13px" }}>
               ✕ {error}
             </div>
           )}
 
           <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: "16px" }}>
             <div>
-              <label style={{ display: "block", marginBottom: "6px", fontWeight: "600", fontSize: "13px" }}>Name *</label>
-              <input name="name" type="text" placeholder="e.g., Hide Bank Deposit on Standard Shipping" value={ruleName} onChange={(e) => setRuleName(e.target.value)} required style={{ ...inputStyle, width: "100%" }} />
+              <label style={{ display: "block", marginBottom: "6px", fontWeight: "700", fontSize: "13px", color: "#09090b" }}>Name *</label>
+              <input
+                name="name"
+                type="text"
+                placeholder="e.g., Hide Bank Deposit on Standard Shipping"
+                value={ruleName}
+                onChange={(e) => setRuleName(e.target.value)}
+                required
+                style={{ ...inputStyle, width: "100%" }}
+              />
             </div>
             <div>
-              <label style={{ display: "block", marginBottom: "6px", fontWeight: "600", fontSize: "13px" }}>Priority</label>
+              <label style={{ display: "block", marginBottom: "6px", fontWeight: "700", fontSize: "13px", color: "#09090b" }}>Priority</label>
               <input name="priority" type="number" min={1} defaultValue={rule?.priority ?? 1} required style={{ ...inputStyle, width: "100%" }} />
             </div>
           </div>
 
           {/* Condition Groups */}
-          <div style={{ borderTop: "1px solid #f1f2f3", paddingTop: "18px" }}>
-            <label style={{ display: "block", marginBottom: "4px", fontWeight: "600", fontSize: "14px" }}>
+          <div style={{ borderTop: "1px solid #f4f4f5", paddingTop: "18px" }}>
+            <label style={{ display: "block", marginBottom: "4px", fontWeight: "700", fontSize: "14px", color: "#09090b" }}>
               When the following conditions are met:
             </label>
-            <p style={{ margin: "0 0 12px", fontSize: "12px", color: "#6d7175" }}>
+            <p style={{ margin: "0 0 12px", fontSize: "12px", color: "#52525b" }}>
               Conditions inside a box match together (AND). Separate boxes match as alternatives (OR).
             </p>
 
@@ -205,11 +225,11 @@ export default function PaymentRuleForm({
                 return (
                   <div key={groupId}>
                     {gIdx > 0 && (
-                      <div style={{ textAlign: "center", margin: "4px 0 10px", fontSize: "11px", fontWeight: "700", color: "#6d7175" }}>
+                      <div style={{ textAlign: "center", margin: "4px 0 10px", fontSize: "11px", fontWeight: "800", color: "#a16207" }}>
                         — OR —
                       </div>
                     )}
-                    <div style={{ border: "1px solid #dfe3e8", borderRadius: "10px", padding: "14px", background: "#f9fafb", display: "flex", flexDirection: "column", gap: "10px" }}>
+                    <div style={{ border: "1px solid #e4e4e7", borderRadius: "12px", padding: "14px", background: "#fafafa", display: "flex", flexDirection: "column", gap: "10px" }}>
                       {groupItems.map(({ c: condition, idx }) => {
                         const tags = condition.field === "shipping_method" ? getTags(condition.value) : [];
 
@@ -265,7 +285,7 @@ export default function PaymentRuleForm({
                                   <button
                                     type="button"
                                     onClick={() => addShippingTag(idx, shippingDrafts[idx] ?? "")}
-                                    style={{ ...inputStyle, cursor: "pointer", fontWeight: "600", background: "#f4f6f8" }}
+                                    style={{ ...inputStyle, cursor: "pointer", fontWeight: "700", background: "#f4f4f5" }}
                                   >
                                     + Add
                                   </button>
@@ -280,19 +300,20 @@ export default function PaymentRuleForm({
                                           display: "inline-flex",
                                           alignItems: "center",
                                           gap: "6px",
-                                          background: "#e4e5e7",
-                                          color: "#202223",
+                                          background: "#fef9c3",
+                                          border: "1px solid #fde047",
+                                          color: "#854d0e",
                                           padding: "4px 10px",
                                           borderRadius: "6px",
                                           fontSize: "12px",
-                                          fontWeight: "500",
+                                          fontWeight: "600",
                                         }}
                                       >
                                         <span>{tag}</span>
                                         <button
                                           type="button"
                                           onClick={() => removeShippingTag(idx, tag)}
-                                          style={{ border: "none", background: "transparent", cursor: "pointer", color: "#5c5f62", fontWeight: "700", padding: 0, fontSize: "13px", lineHeight: 1 }}
+                                          style={{ border: "none", background: "transparent", cursor: "pointer", color: "#854d0e", fontWeight: "700", padding: 0, fontSize: "13px", lineHeight: 1 }}
                                           title="Remove tag"
                                         >
                                           ×
@@ -335,7 +356,7 @@ export default function PaymentRuleForm({
                               type="button"
                               onClick={() => setConditions((prev) => prev.filter((_, i) => i !== idx))}
                               disabled={conditions.length === 1}
-                              style={{ border: "none", background: "transparent", color: conditions.length === 1 ? "#ccc" : "#d82c0d", cursor: conditions.length === 1 ? "not-allowed" : "pointer", fontSize: "18px", fontWeight: "700", padding: "0 6px", marginLeft: "auto" }}
+                              style={{ border: "none", background: "transparent", color: conditions.length === 1 ? "#d4d4d8" : "#d6402b", cursor: conditions.length === 1 ? "not-allowed" : "pointer", fontSize: "18px", fontWeight: "700", padding: "0 6px", marginLeft: "auto" }}
                             >
                               ×
                             </button>
@@ -347,7 +368,7 @@ export default function PaymentRuleForm({
                         <button
                           type="button"
                           onClick={() => addAndCondition(groupId)}
-                          style={{ border: "1px solid #c4cdd5", background: "#fff", color: "#202223", fontWeight: "600", fontSize: "12px", padding: "6px 12px", borderRadius: "6px", cursor: "pointer" }}
+                          style={{ border: "1px solid #d4d4d8", background: "#fff", color: "#18181b", fontWeight: "700", fontSize: "12px", padding: "6px 12px", borderRadius: "8px", cursor: "pointer" }}
                         >
                           + Add AND condition
                         </button>
@@ -359,7 +380,7 @@ export default function PaymentRuleForm({
             </div>
 
             <div style={{ display: "flex", gap: "6px", flexWrap: "wrap", marginTop: "10px" }}>
-              <span style={{ fontSize: "11px", color: "#6d7175", alignSelf: "center" }}>Quick pick shipping:</span>
+              <span style={{ fontSize: "11px", color: "#52525b", alignSelf: "center" }}>Quick pick shipping:</span>
               {POPULAR_SHIPPING_METHODS.map((method) => (
                 <button
                   key={method}
@@ -369,7 +390,7 @@ export default function PaymentRuleForm({
                     if (idx >= 0) addShippingTag(idx, method);
                     else setConditions((prev) => [...prev, { field: "shipping_method", operator: "is_one_of", value: method, groupIndex: 0 }]);
                   }}
-                  style={{ background: "#f1f2f3", border: "none", borderRadius: "4px", padding: "3px 8px", fontSize: "11px", cursor: "pointer", color: "#202223" }}
+                  style={{ background: "#f4f4f5", border: "1px solid #e4e4e7", borderRadius: "6px", padding: "3px 9px", fontSize: "11px", fontWeight: "600", cursor: "pointer", color: "#18181b" }}
                 >
                   + {method}
                 </button>
@@ -380,7 +401,7 @@ export default function PaymentRuleForm({
               <button
                 type="button"
                 onClick={addOrGroup}
-                style={{ border: "1px dashed #008060", background: "#fff", color: "#006f5c", fontWeight: "600", fontSize: "12px", padding: "7px 16px", borderRadius: "6px", cursor: "pointer" }}
+                style={{ border: "1px dashed #ca8a04", background: "#fefce8", color: "#a16207", fontWeight: "700", fontSize: "12px", padding: "7px 16px", borderRadius: "8px", cursor: "pointer" }}
               >
                 + Add OR group
               </button>
@@ -388,21 +409,21 @@ export default function PaymentRuleForm({
           </div>
 
           {/* Actions Section */}
-          <div style={{ borderTop: "1px solid #f1f2f3", paddingTop: "18px" }}>
-            <label style={{ display: "block", marginBottom: "10px", fontWeight: "600", fontSize: "14px" }}>
+          <div style={{ borderTop: "1px solid #f4f4f5", paddingTop: "18px" }}>
+            <label style={{ display: "block", marginBottom: "10px", fontWeight: "700", fontSize: "14px", color: "#09090b" }}>
               Selected payment methods will be customized:
             </label>
 
-            {/* Polaris Blue Info Banner */}
+            {/* Info Banner */}
             <div
               style={{
-                background: "#eaf4ff",
-                border: "1px solid #b4d8fd",
-                color: "#0b4b75",
-                borderRadius: "8px",
+                background: "#fefce8",
+                border: "1px solid #fde047",
+                color: "#854d0e",
+                borderRadius: "10px",
                 padding: "10px 14px",
                 fontSize: "12px",
-                fontWeight: "500",
+                fontWeight: "600",
                 marginBottom: "12px",
                 display: "flex",
                 alignItems: "center",
@@ -417,7 +438,7 @@ export default function PaymentRuleForm({
               {actions.map((action, index) => {
                 const isPredefined = action.targetMode === "pre_defined";
                 return (
-                  <div key={index} style={{ ...rowCard, background: "#f9fafb" }}>
+                  <div key={index} style={{ ...rowCard, background: "#fafafa" }}>
                     <select
                       value={action.actionType}
                       onChange={(e) => updateAction(index, { actionType: e.target.value as RuleAction["actionType"] })}
@@ -470,7 +491,7 @@ export default function PaymentRuleForm({
                         placeholder="New Name (e.g. COD + Rs.150 Fee)"
                         value={action.customTitle || ""}
                         onChange={(e) => updateAction(index, { customTitle: e.target.value })}
-                        style={{ ...inputStyle, width: "220px", borderColor: "#008060" }}
+                        style={{ ...inputStyle, width: "220px", borderColor: "#ca8a04" }}
                         required
                       />
                     )}
@@ -479,7 +500,7 @@ export default function PaymentRuleForm({
                       type="button"
                       onClick={() => setActions((prev) => prev.filter((_, i) => i !== index))}
                       disabled={actions.length === 1}
-                      style={{ border: "none", background: "transparent", color: actions.length === 1 ? "#ccc" : "#d82c0d", cursor: actions.length === 1 ? "not-allowed" : "pointer", fontSize: "18px", fontWeight: "700", padding: "0 6px" }}
+                      style={{ border: "none", background: "transparent", color: actions.length === 1 ? "#d4d4d8" : "#d6402b", cursor: actions.length === 1 ? "not-allowed" : "pointer", fontSize: "18px", fontWeight: "700", padding: "0 6px" }}
                     >
                       ×
                     </button>
@@ -491,7 +512,7 @@ export default function PaymentRuleForm({
             <button
               type="button"
               onClick={() => setActions((prev) => [...prev, { actionType: "hide", targetMode: "pre_defined", actionValue: PREDEFINED_GATEWAYS[0] }])}
-              style={{ marginTop: "12px", border: "1px dashed #c4cdd5", background: "#fff", color: "#006f5c", fontWeight: "600", fontSize: "12px", padding: "7px 14px", borderRadius: "6px", cursor: "pointer" }}
+              style={{ marginTop: "12px", border: "1px dashed #ca8a04", background: "#fefce8", color: "#a16207", fontWeight: "700", fontSize: "12px", padding: "7px 14px", borderRadius: "8px", cursor: "pointer" }}
             >
               + Add payment method
             </button>
@@ -500,8 +521,23 @@ export default function PaymentRuleForm({
           <input type="hidden" name="conditionsJson" value={JSON.stringify(conditions)} />
           <input type="hidden" name="actionsJson" value={JSON.stringify(actions)} />
 
-          <div style={{ borderTop: "1px solid #f1f2f3", paddingTop: "18px" }}>
-            <button type="submit" disabled={isSubmitting} style={{ background: "#008060", color: "#fff", border: "none", padding: "10px 24px", borderRadius: "6px", fontWeight: "600", fontSize: "14px", cursor: isSubmitting ? "not-allowed" : "pointer" }}>
+          <div style={{ borderTop: "1px solid #f4f4f5", paddingTop: "18px" }}>
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              style={{
+                background: "linear-gradient(180deg, #fde047, #facc15)",
+                color: "#09090b",
+                border: "none",
+                padding: "11px 24px",
+                borderRadius: "10px",
+                fontWeight: "800",
+                fontSize: "14px",
+                boxShadow: "0 8px 16px -8px rgba(202,138,4,0.55)",
+                cursor: isSubmitting ? "not-allowed" : "pointer",
+                opacity: isSubmitting ? 0.6 : 1,
+              }}
+            >
               {isSubmitting ? "Saving & Syncing..." : submitLabel}
             </button>
           </div>
@@ -509,10 +545,10 @@ export default function PaymentRuleForm({
 
         {/* Right Sidebar */}
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-          <div style={{ background: "#fff", border: "1px solid #e1e3e5", borderRadius: "10px", padding: "18px", boxShadow: "0 1px 3px rgba(0,0,0,0.05)" }}>
+          <div style={{ background: "#fff", border: "1px solid #e4e4e7", borderRadius: "16px", padding: "18px", boxShadow: "0 1px 3px rgba(9,9,11,0.05)" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
-              <span style={{ fontWeight: "700", fontSize: "14px", color: "#202223" }}>Status</span>
-              <span style={{ background: status ? "#cbe8ba" : "#fed3d1", color: status ? "#005c3a" : "#8e1f0b", fontSize: "11px", fontWeight: "700", padding: "2px 8px", borderRadius: "12px" }}>
+              <span style={{ fontWeight: "800", fontSize: "14px", color: "#09090b" }}>Status</span>
+              <span style={{ background: status ? "#e5f6ec" : "#fdeeea", color: status ? "#0b6b3f" : "#b3301d", fontSize: "11px", fontWeight: "800", padding: "3px 9px", borderRadius: "999px" }}>
                 {status ? "Active" : "Draft"}
               </span>
             </div>
@@ -522,21 +558,21 @@ export default function PaymentRuleForm({
             </select>
           </div>
 
-          <div style={{ background: "#fff", border: "1px solid #e1e3e5", borderRadius: "10px", padding: "18px", boxShadow: "0 1px 3px rgba(0,0,0,0.05)" }}>
-            <h3 style={{ margin: "0 0 8px", fontSize: "14px", fontWeight: "700", color: "#202223" }}>Preview</h3>
-            <p style={{ margin: "0 0 14px", fontSize: "11px", color: "#6d7175", lineHeight: "1.4" }}>
+          <div style={{ background: "#fff", border: "1px solid #e4e4e7", borderRadius: "16px", padding: "18px", boxShadow: "0 1px 3px rgba(9,9,11,0.05)" }}>
+            <h3 style={{ margin: "0 0 8px", fontSize: "14px", fontWeight: "800", color: "#09090b" }}>Preview</h3>
+            <p style={{ margin: "0 0 14px", fontSize: "11.5px", color: "#52525b", lineHeight: "1.45" }}>
               Always verify at checkout that rules target the correct payment method names.
             </p>
-            <div style={{ background: "#f9fafb", padding: "12px", borderRadius: "6px", border: "1px solid #edf0f2" }}>
-              <div style={{ fontSize: "11px", fontWeight: "700", color: "#6d7175", textTransform: "uppercase", marginBottom: "8px" }}>Target Summary</div>
+            <div style={{ background: "#fafafa", padding: "12px", borderRadius: "10px", border: "1px solid #e4e4e7" }}>
+              <div style={{ fontSize: "11px", fontWeight: "800", color: "#52525b", textTransform: "uppercase", marginBottom: "8px" }}>Target Summary</div>
               {actions.map((act, i) => (
-                <div key={i} style={{ marginBottom: "8px", fontSize: "12px", color: "#202223" }}>
-                  <span style={{ fontWeight: "700", color: act.actionType === "hide" ? "#d82c0d" : act.actionType === "rename" ? "#2c6ecb" : "#006f5c" }}>
+                <div key={i} style={{ marginBottom: "8px", fontSize: "12px", color: "#18181b" }}>
+                  <span style={{ fontWeight: "800", color: act.actionType === "hide" ? "#d6402b" : act.actionType === "rename" ? "#2f6fdd" : "#a16207" }}>
                     {act.actionType.toUpperCase()}:
                   </span>{" "}
                   &quot;{act.actionValue || "None"}&quot;
                   {act.actionType === "rename" && act.customTitle && (
-                    <div style={{ color: "#2c6ecb", fontWeight: "600", fontSize: "11px", marginTop: "2px" }}>
+                    <div style={{ color: "#2f6fdd", fontWeight: "600", fontSize: "11px", marginTop: "2px" }}>
                       ↳ New Name: &quot;{act.customTitle}&quot;
                     </div>
                   )}

@@ -95,8 +95,8 @@ const IconBulb = ({ size = 16 }: P) => (
 
 const css = `
 .gd-root {
-  --ink: #0f1a17; --text: #1f2a27; --muted: #667370; --line: #e4e9e7; --soft: #f5f8f7;
-  --brand: #008060; --brand-d: #00624a;
+  --ink: #09090b; --text: #18181b; --muted: #52525b; --line: #e4e4e7; --soft: #f4f4f5;
+  --brand: #ca8a04; --brand-d: #a16207; --gold: #facc15; --gold-l: #fde047;
   font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
   color: var(--text);
   max-width: 1160px; margin: 0 auto; padding: 8px 24px 56px;
@@ -109,15 +109,16 @@ const css = `
 .gd-hero {
   position: relative; overflow: hidden; border-radius: 22px; padding: 38px 40px; margin-bottom: 28px; color: #fff;
   background:
-    radial-gradient(900px 400px at 100% -10%, rgba(52,211,153,.28), transparent 60%),
-    radial-gradient(600px 300px at -10% 120%, rgba(16,185,129,.22), transparent 60%),
-    linear-gradient(135deg, #04201a 0%, #07372d 45%, #0a5a45 100%);
-  box-shadow: 0 24px 48px -20px rgba(0,60,45,.55), inset 0 1px 0 rgba(255,255,255,.08);
+    radial-gradient(900px 400px at 100% -10%, rgba(250,204,21,.22), transparent 60%),
+    radial-gradient(600px 300px at -10% 120%, rgba(234,179,8,.14), transparent 60%),
+    linear-gradient(135deg, #09090b 0%, #111116 50%, #1b1b22 100%);
+  border: 1px solid rgba(250,204,21,.16);
+  box-shadow: 0 24px 48px -20px rgba(9,9,11,.65), inset 0 1px 0 rgba(255,255,255,.06);
   animation: gd-rise .5s ease both;
 }
 .gd-hero::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
   background-size: 36px 36px;
   mask-image: radial-gradient(ellipse at 85% 15%, #000, transparent 70%);
   -webkit-mask-image: radial-gradient(ellipse at 85% 15%, #000, transparent 70%);
@@ -125,15 +126,16 @@ const css = `
 .gd-hero-inner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
 .gd-badge {
   display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
-  font-size: 11px; font-weight: 700; letter-spacing: .9px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
+  font-size: 11px; font-weight: 700; letter-spacing: .9px;
+  color: #fde047; background: rgba(250,204,21,.12); border: 1px solid rgba(250,204,21,.28);
 }
 .gd-hero h1 { margin: 16px 0 10px; font-size: 32px; line-height: 1.15; font-weight: 800; letter-spacing: -.8px; }
-.gd-hero h1 span { background: linear-gradient(90deg, #a7f3d0, #6ee7b7 50%, #fff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-.gd-hero p { margin: 0; max-width: 640px; font-size: 14.5px; line-height: 1.7; color: rgba(255,255,255,.8); }
+.gd-hero h1 span { background: linear-gradient(90deg, #fde047, #facc15 55%, #fff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.gd-hero p { margin: 0; max-width: 640px; font-size: 14.5px; line-height: 1.7; color: rgba(255,255,255,.78); }
 .gd-hero-icon {
-  width: 92px; height: 92px; border-radius: 26px; display: inline-flex; align-items: center; justify-content: center; color: #fff;
-  background: linear-gradient(160deg, rgba(255,255,255,.2), rgba(255,255,255,.06)); border: 1px solid rgba(255,255,255,.22);
-  backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgba(255,255,255,.2);
+  width: 92px; height: 92px; border-radius: 26px; display: inline-flex; align-items: center; justify-content: center; color: #facc15;
+  background: linear-gradient(160deg, rgba(250,204,21,.18), rgba(255,255,255,.04)); border: 1px solid rgba(250,204,21,.28);
+  backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgba(255,255,255,.15);
 }
 
 /* Section heading */
@@ -145,33 +147,37 @@ const css = `
 .gd-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; margin-bottom: 36px; }
 .gd-step {
   position: relative; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 24px;
-  box-shadow: 0 1px 2px rgba(16,24,20,.04), 0 14px 28px -24px rgba(16,24,20,.3);
+  box-shadow: 0 1px 2px rgba(9,9,11,.04), 0 14px 28px -24px rgba(9,9,11,.25);
   transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; animation: gd-rise .6s ease both;
 }
-.gd-step:hover { transform: translateY(-4px); border-color: #b7dccd; box-shadow: 0 22px 38px -24px rgba(0,128,96,.4); }
+.gd-step:hover { transform: translateY(-4px); border-color: #facc15; box-shadow: 0 22px 38px -24px rgba(202,138,4,.35); }
 .gd-step-num {
   width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 16px;
-  font-size: 16px; font-weight: 800; color: #fff; background: linear-gradient(145deg, #0a9a76, #00503c);
-  box-shadow: 0 10px 18px -8px rgba(0,128,96,.8), inset 0 1px 0 rgba(255,255,255,.25);
+  font-size: 16px; font-weight: 800; color: #facc15; background: linear-gradient(145deg, #18181b, #09090b);
+  border: 1px solid rgba(250,204,21,.25);
+  box-shadow: 0 10px 18px -8px rgba(9,9,11,.55), inset 0 1px 0 rgba(255,255,255,.12);
 }
-.gd-step-tag { position: absolute; top: 24px; right: 24px; font-size: 10.5px; font-weight: 800; letter-spacing: .8px; padding: 4px 10px; border-radius: 999px; color: var(--brand-d); background: #e5f6ec; }
+.gd-step-tag {
+  position: absolute; top: 24px; right: 24px; font-size: 10.5px; font-weight: 800; letter-spacing: .8px;
+  padding: 4px 10px; border-radius: 999px; color: #854d0e; background: #fef9c3; border: 1px solid #fde047;
+}
 .gd-step h3 { margin: 0 0 8px; font-size: 16px; font-weight: 800; letter-spacing: -.2px; color: var(--ink); }
 .gd-step p { margin: 0; font-size: 13.5px; line-height: 1.7; color: var(--muted); }
-.gd-step p a { color: var(--brand); font-weight: 700; border-bottom: 1.5px solid rgba(0,128,96,.25); transition: border-color .15s ease; }
-.gd-step p a:hover { border-bottom-color: var(--brand); }
+.gd-step p a { color: var(--brand-d); font-weight: 700; border-bottom: 1.5px solid rgba(202,138,4,.35); transition: border-color .15s ease, color .15s ease; }
+.gd-step p a:hover { color: #854d0e; border-bottom-color: var(--brand); }
 .gd-step p strong { color: var(--ink); }
 .gd-and { display: inline-block; font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 6px; background: #e8f0fd; color: #2f6fdd; }
-.gd-or { display: inline-block; font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 6px; background: #fff3d6; color: #8a6100; }
+.gd-or { display: inline-block; font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 6px; background: #fef3c7; color: #92400e; }
 
 /* Modules */
 .gd-modules { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 20px; margin-bottom: 36px; }
 .gd-mod {
   position: relative; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 26px;
-  box-shadow: 0 1px 2px rgba(16,24,20,.04), 0 14px 28px -24px rgba(16,24,20,.3);
+  box-shadow: 0 1px 2px rgba(9,9,11,.04), 0 14px 28px -24px rgba(9,9,11,.25);
   transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; animation: gd-rise .65s ease both;
 }
 .gd-mod::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 40%, #fff)); }
-.gd-mod:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 30%, var(--line)); box-shadow: 0 24px 40px -24px rgba(16,24,20,.3); }
+.gd-mod:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 30%, var(--line)); box-shadow: 0 24px 40px -24px rgba(9,9,11,.28); }
 .gd-mod-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
 .gd-mod-icon {
   width: 48px; height: 48px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; color: #fff;
@@ -179,7 +185,7 @@ const css = `
 }
 .gd-mod h3 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -.3px; color: var(--ink); }
 .gd-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 13px; }
-.gd-list li { position: relative; padding-left: 28px; font-size: 13.5px; line-height: 1.65; color: #4a5551; }
+.gd-list li { position: relative; padding-left: 28px; font-size: 13.5px; line-height: 1.65; color: #3f3f46; }
 .gd-list li::before {
   content: ""; position: absolute; left: 0; top: 3px; width: 18px; height: 18px; border-radius: 50%;
   background: color-mix(in srgb, var(--accent) 14%, #fff);
@@ -199,38 +205,43 @@ const css = `
 .gd-support { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
 @media (max-width: 860px) { .gd-support { grid-template-columns: 1fr; } }
 .gd-trouble, .gd-help { border-radius: 20px; padding: 26px; animation: gd-rise .7s ease both; }
-.gd-trouble { background: #fff; border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(16,24,20,.04), 0 14px 28px -24px rgba(16,24,20,.3); }
+.gd-trouble { background: #fff; border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(9,9,11,.04), 0 14px 28px -24px rgba(9,9,11,.25); }
 .gd-trouble-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
-.gd-trouble-icon { width: 44px; height: 44px; border-radius: 13px; display: inline-flex; align-items: center; justify-content: center; color: #c58b00; background: #fff3d6; }
+.gd-trouble-icon { width: 44px; height: 44px; border-radius: 13px; display: inline-flex; align-items: center; justify-content: center; color: #a16207; background: #fef9c3; border: 1px solid #fde047; }
 .gd-trouble h2, .gd-help h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.3px; color: var(--ink); }
 .gd-q { font-size: 14px; font-weight: 800; color: var(--ink); margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
-.gd-trouble p { margin: 0; font-size: 13.5px; line-height: 1.75; color: #4a5551; }
-.gd-trouble p a { color: var(--brand); font-weight: 700; border-bottom: 1.5px solid rgba(0,128,96,.25); }
+.gd-trouble p { margin: 0; font-size: 13.5px; line-height: 1.75; color: #3f3f46; }
+.gd-trouble p a { color: var(--brand-d); font-weight: 700; border-bottom: 1.5px solid rgba(202,138,4,.35); }
+.gd-trouble p a:hover { color: #854d0e; border-bottom-color: var(--brand); }
 .gd-trouble p strong { color: var(--ink); }
 .gd-tip {
   display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; padding: 12px 14px; border-radius: 12px;
-  background: #fffaf0; border: 1px solid #f3d38a; font-size: 12.5px; line-height: 1.6; color: #7a5600;
+  background: #fefce8; border: 1px solid #fde047; font-size: 12.5px; line-height: 1.6; color: #713f12;
 }
-.gd-tip svg { flex: none; margin-top: 2px; }
+.gd-tip svg { flex: none; margin-top: 2px; color: #ca8a04; }
 
 .gd-help {
   position: relative; overflow: hidden; color: #fff; display: flex; flex-direction: column; justify-content: space-between;
   background:
-    radial-gradient(420px 220px at 100% 0%, rgba(52,211,153,.25), transparent 60%),
-    linear-gradient(155deg, #0b2a22 0%, #0a3d30 55%, #0b5a45 100%);
-  box-shadow: 0 26px 48px -26px rgba(0,60,45,.7), inset 0 1px 0 rgba(255,255,255,.1);
+    radial-gradient(420px 220px at 100% 0%, rgba(250,204,21,.22), transparent 60%),
+    linear-gradient(155deg, #09090b 0%, #111116 55%, #1b1b22 100%);
+  border: 1px solid rgba(250,204,21,.2);
+  box-shadow: 0 26px 48px -26px rgba(9,9,11,.75), inset 0 1px 0 rgba(255,255,255,.08);
 }
-.gd-help-icon { width: 46px; height: 46px; border-radius: 14px; margin-bottom: 16px; display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.2); }
+.gd-help-icon {
+  width: 46px; height: 46px; border-radius: 14px; margin-bottom: 16px; display: inline-flex; align-items: center; justify-content: center;
+  color: #facc15; background: rgba(250,204,21,.12); border: 1px solid rgba(250,204,21,.26);
+}
 .gd-help h2 { color: #fff; margin-bottom: 8px; }
-.gd-help p { margin: 0 0 20px; font-size: 13.5px; line-height: 1.7; color: rgba(255,255,255,.78); }
+.gd-help p { margin: 0 0 20px; font-size: 13.5px; line-height: 1.7; color: rgba(255,255,255,.76); }
 .gd-mail {
   display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 18px; border-radius: 11px;
-  font-size: 13px; font-weight: 800; color: #054d3b; background: #fff; word-break: break-all; text-align: center;
-  box-shadow: 0 10px 20px -10px rgba(0,0,0,.5); transition: transform .18s ease;
+  font-size: 13px; font-weight: 800; color: #09090b; background: #facc15; word-break: break-all; text-align: center;
+  box-shadow: 0 10px 20px -10px rgba(250,204,21,.45); transition: transform .18s ease, background .18s ease;
 }
-.gd-mail:hover { transform: translateY(-2px); }
+.gd-mail:hover { transform: translateY(-2px); background: #fde047; }
 
-.gd-root a:focus-visible { outline: 3px solid rgba(0,128,96,.45); outline-offset: 2px; }
+.gd-root a:focus-visible { outline: 3px solid rgba(250,204,21,.6); outline-offset: 2px; }
 
 @keyframes gd-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (max-width: 640px) {
@@ -338,7 +349,7 @@ export default function AppGuide() {
           </ul>
         </article>
 
-        <article className="gd-mod" style={{ ["--accent" as string]: "#c58b00", animationDelay: "90ms" }}>
+        <article className="gd-mod" style={{ ["--accent" as string]: "#ca8a04", animationDelay: "90ms" }}>
           <div className="gd-mod-head">
             <span className="gd-mod-icon"><IconTruck /></span>
             <h3>Shipping &amp; Delivery Rules</h3>
@@ -402,11 +413,12 @@ export default function AppGuide() {
             <p>Contact our team and include your store URL and rule name.</p>
           </div>
           <a
-              href="mailto:envisionit.io@gmail.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="gd-mail"
-            >envisionit.io@gmail.com <IconArrow />
+            href="mailto:envisionit.io@gmail.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="gd-mail"
+          >
+            envisionit.io@gmail.com <IconArrow />
           </a>
         </div>
       </section>

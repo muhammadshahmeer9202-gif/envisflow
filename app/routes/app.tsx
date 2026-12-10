@@ -89,26 +89,26 @@ const IconBook = ({ size = 17 }: P) => (
 );
 
 /* -------------------------------------------------------------------------- */
-/*  Styles                                                                    */
+/*  Styles (Envision Charcoal + Gold Hybrid)                                  */
 /* -------------------------------------------------------------------------- */
 
 const css = `
 .nv-shell {
   font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color: #202223;
+  color: #0b0b0e;
   min-height: 100vh;
-  background-color: #f4f6f5;
+  background-color: #f6f6f4;
   -webkit-font-smoothing: antialiased;
 }
 .nv-shell *, .nv-shell *::before, .nv-shell *::after { box-sizing: border-box; }
 
 .nv-bar {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: saturate(180%) blur(12px);
   -webkit-backdrop-filter: saturate(180%) blur(12px);
-  border-bottom: 1px solid #e4e9e7;
-  box-shadow: 0 1px 2px rgba(16, 24, 20, 0.04), 0 8px 24px -18px rgba(16, 24, 20, 0.25);
+  border-bottom: 1px solid #e6e5e0;
+  box-shadow: 0 1px 2px rgba(11, 11, 14, 0.04), 0 8px 24px -18px rgba(11, 11, 14, 0.18);
   padding: 10px 24px;
   margin-bottom: 22px;
 }
@@ -124,31 +124,31 @@ const css = `
   display: inline-flex; align-items: center; gap: 9px;
   padding: 6px 14px 6px 7px; border-radius: 12px;
   font-size: 13px; font-weight: 600; letter-spacing: -0.1px; white-space: nowrap; text-decoration: none;
-  color: #5b6865; background: transparent;
+  color: #52525b; background: transparent;
   transition: background .18s ease, color .18s ease, transform .18s ease;
 }
-.nv-link:hover { background: #f1f5f3; color: #0f1a17; }
-.nv-link:hover .nv-ico { color: #008060; background: #e5f6ec; }
+.nv-link:hover { background: #f3f2ed; color: #0b0b0e; }
+.nv-link:hover .nv-ico { color: #0b0b0e; background: #fef08a; }
 .nv-link:active { transform: scale(.98); }
-.nv-link:focus-visible { outline: 3px solid rgba(0, 128, 96, 0.45); outline-offset: 2px; }
+.nv-link:focus-visible { outline: 3px solid rgba(234, 179, 8, 0.55); outline-offset: 2px; }
 
 .nv-ico {
   width: 30px; height: 30px; border-radius: 9px; flex: none;
   display: inline-flex; align-items: center; justify-content: center;
-  color: #7a8784; background: #f1f4f3;
+  color: #71717a; background: #f1f0eb;
   transition: background .18s ease, color .18s ease, box-shadow .18s ease;
 }
 
-.nv-link.active { color: #00573f; font-weight: 800; background: #e9f7f0; }
+.nv-link.active { color: #0b0b0e; font-weight: 800; background: #fef9c3; }
 .nv-link.active .nv-ico {
-  color: #fff;
-  background: linear-gradient(145deg, #0a9a76, #00634a);
-  box-shadow: 0 6px 12px -6px rgba(0, 128, 96, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  color: #facc15;
+  background: linear-gradient(145deg, #1c1c24, #0b0b0e);
+  box-shadow: 0 6px 12px -6px rgba(11, 11, 14, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 .nv-link.active::after {
   content: ""; position: absolute; left: 50%; bottom: -11px; transform: translateX(-50%);
-  width: 22px; height: 3px; border-radius: 3px 3px 0 0;
-  background: linear-gradient(90deg, #0a9a76, #008060);
+  width: 24px; height: 3px; border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, #eab308, #facc15);
 }
 
 .nv-content { padding-bottom: 40px; }

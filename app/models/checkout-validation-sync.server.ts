@@ -1,7 +1,7 @@
 import prisma from "../db.server";
 
 const FUNCTION_HANDLE = "checkout-validation-rules";
-const VALIDATION_TITLE = "PayFlow Checkout Validation";
+const VALIDATION_TITLE = "Custom Checkout Rule Validation";
 const METAFIELD_NAMESPACE = "$app:checkout-validation-rules";
 const METAFIELD_KEY = "function-configuration";
 

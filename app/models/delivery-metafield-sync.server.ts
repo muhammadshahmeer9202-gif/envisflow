@@ -3,7 +3,7 @@ import prisma from "../db.server";
 import { getShippingRules } from "./shipping.server";
 
 const FUNCTION_HANDLE = "delivery-rules-function";
-const CUSTOMIZATION_TITLE = "PayFlow Delivery Rules";
+const CUSTOMIZATION_TITLE = "Custom Checkout Rule Delivery Rules";
 
 const METAFIELD_NAMESPACE = "\$app:delivery-rules-function";
 const METAFIELD_KEY = "function-configuration";

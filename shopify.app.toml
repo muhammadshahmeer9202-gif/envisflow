@@ -2,7 +2,7 @@
 
 application_url = "https://envisflow-add11.containers.snapdeploy.app"
 embedded = true
-name = "Envisflow"
+name = "Custom Checkout Rule"
 client_id = "d9fa9be3dab3d3d45df9d33c77204514"
 
 [webhooks]

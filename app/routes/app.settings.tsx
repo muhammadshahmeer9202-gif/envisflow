@@ -401,7 +401,7 @@ export default function Settings() {
           <span className="st-avatar" style={{ overflow: "hidden", padding: 0 }}>
             <img
               src="/logo.jpg"
-              alt="Envisflow"
+              alt="Custom Checkout Rule"
               style={{ width: "100%", height: "100%", objectFit: "cover", transform: "scale(1.22)" }}
             />
           </span>

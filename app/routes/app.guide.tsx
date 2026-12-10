@@ -260,7 +260,7 @@ export default function AppGuide() {
               <IconBolt /> SETUP GUIDE &amp; DOCUMENTATION
             </span>
             <h1>
-              Envisflow <span>Setup Guide</span> &amp; Documentation
+              Custom Checkout Rule <span>Setup Guide</span> &amp; Documentation
             </h1>
             <p>
               Configure Payment, Shipping, and Checkout Validation rules in minutes. All rules run directly on Shopify Functions with zero storefront speed impact.

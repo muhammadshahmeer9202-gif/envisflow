@@ -5,7 +5,7 @@ import prisma from "../db.server";
 import { getPaymentRules, deletePaymentRule } from "../models/payment.server";
 
 const FUNCTION_HANDLE = "payment-rules-function";
-const CUSTOMIZATION_TITLE = "Envisflow Payment Rules";
+const CUSTOMIZATION_TITLE = "Custom Checkout Rule Payment Rules";
 const METAFIELD_NAMESPACE = "$app:payment-rules-function";
 const METAFIELD_KEY = "function-configuration";
 
@@ -34,6 +34,7 @@ async function syncPaymentRulesMetafield(admin: any, shop: string) {
       const existing = listJson?.data?.paymentCustomizations?.nodes?.find(
         (n: any) =>
           n.title === CUSTOMIZATION_TITLE ||
+          n.title?.toLowerCase().includes("custom checkout") ||
           n.title?.toLowerCase().includes("envisflow") ||
           n.title?.toLowerCase().includes("payflow")
       );

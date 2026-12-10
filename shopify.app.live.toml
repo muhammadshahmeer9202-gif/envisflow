@@ -1,0 +1,25 @@
+application_url = "https://customcheckoutrule.envisionit.io"
+embedded = true
+name = "Custom Checkout Rule"
+client_id = "b1aef4e1e76e320bf9b3b41095fe6c4b"
+
+[webhooks]
+api_version = "2026-10"
+
+  [[webhooks.subscriptions]]
+  compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
+  uri = "/webhooks/compliance"
+
+[access_scopes]
+scopes = "write_payment_customizations,read_payment_customizations,write_delivery_customizations,read_delivery_customizations,write_validations,read_validations"
+
+[auth]
+redirect_urls = [
+  "https://customcheckoutrule.envisionit.io/auth/callback",
+  "https://customcheckoutrule.envisionit.io/auth/shopify/callback",
+  "https://customcheckoutrule.envisionit.io/api/auth",
+  "https://customcheckoutrule.envisionit.io/api/auth/callback"
+]
+
+[build]
+automatically_update_urls_on_dev = true

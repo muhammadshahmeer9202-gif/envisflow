@@ -515,7 +515,7 @@ export default function AppIndex() {
           <div style={{ maxWidth: 640 }}>
             <span className="ef-badge">
               <span className="ef-dot" />
-              ENVISFLOW V1.0 · SHOPIFY FUNCTIONS READY
+              CUSTOM CHECKOUT RULE V1.0 · SHOPIFY FUNCTIONS READY
             </span>
             <h1>
               Welcome back, <span>{displayName}</span>

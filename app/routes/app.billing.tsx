@@ -120,7 +120,7 @@ export async function action({ request }: ActionFunctionArgs) {
     `,
       {
         variables: {
-          name: `Envisflow ${selectedPlan} Plan`,
+          name: `Custom Checkout Rule ${selectedPlan} Plan`,
           returnUrl,
           amount,
           test: isTest,

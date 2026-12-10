@@ -645,7 +645,7 @@ export default function Analytics() {
             </span>
           </div>
           <p className="an-muted" style={{ margin: "-6px 0 18px", fontSize: 13 }}>
-            Interventions applied at checkout by Envisflow Functions:
+            Interventions applied at checkout by Custom Checkout Rule Functions:
           </p>
 
           <div className="an-log">

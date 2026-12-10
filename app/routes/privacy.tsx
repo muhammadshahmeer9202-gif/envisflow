@@ -42,7 +42,7 @@ export default function PrivacyPolicy() {
             Legal & Compliance
           </span>
           <h1 style={{ fontSize: "28px", fontWeight: "800", margin: "10px 0 4px 0" }}>
-            Privacy Policy — Envisflow
+            Privacy Policy — Custom Checkout Rule
           </h1>
           <p style={{ margin: 0, fontSize: "13px", color: "#6d7175" }}>
             <strong>Effective Date:</strong> November 2026 &nbsp;|&nbsp; <strong>Developer:</strong> Envision IT
@@ -50,7 +50,7 @@ export default function PrivacyPolicy() {
         </div>
 
         <p style={{ fontSize: "14px" }}>
-          Envisflow (&quot;the App&quot;) provides checkout payment, delivery, and validation customization tools for Shopify merchants. This Privacy Policy describes how information is collected, used, and protected when you install or use the App.
+          Custom Checkout Rule (&quot;the App&quot;) provides checkout payment, delivery, and validation customization tools for Shopify merchants. This Privacy Policy describes how information is collected, used, and protected when you install or use the App.
         </p>
 
         <h2 style={{ fontSize: "18px", fontWeight: "700", marginTop: "24px" }}>
@@ -69,7 +69,7 @@ export default function PrivacyPolicy() {
           2. Customer Personal Data (Zero PII Storage)
         </h2>
         <p style={{ fontSize: "14px" }}>
-          Envisflow runs checkout logic natively via <strong>Shopify Functions (WebAssembly)</strong> inside Shopify&apos;s own infrastructure. We <strong>do not</strong> collect, store, sell, or process customer personal identifiable information (PII) such as customer names, emails, phone numbers, shipping addresses, or credit card details on our servers.
+          Custom Checkout Rule runs checkout logic natively via <strong>Shopify Functions (WebAssembly)</strong> inside Shopify&apos;s own infrastructure. We <strong>do not</strong> collect, store, sell, or process customer personal identifiable information (PII) such as customer names, emails, phone numbers, shipping addresses, or credit card details on our servers.
         </p>
 
         <h2 style={{ fontSize: "18px", fontWeight: "700", marginTop: "24px" }}>
@@ -83,7 +83,7 @@ export default function PrivacyPolicy() {
           4. Data Security
         </h2>
         <p style={{ fontSize: "14px" }}>
-          All communication between Shopify and Envisflow is encrypted using HTTPS/TLS. Webhook payloads are verified via cryptographic HMAC signatures, and database access is strictly scoped per merchant store.
+          All communication between Shopify and Custom Checkout Rule is encrypted using HTTPS/TLS. Webhook payloads are verified via cryptographic HMAC signatures, and database access is strictly scoped per merchant store.
         </p>
 
         <h2 style={{ fontSize: "18px", fontWeight: "700", marginTop: "24px" }}>

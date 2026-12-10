@@ -401,8 +401,12 @@ export default function AppGuide() {
             <h2>Need help?</h2>
             <p>Contact our team and include your store URL and rule name.</p>
           </div>
-          <a href="mailto:envisionit.io@gmail.com" className="gd-mail">
-            envisionit.io@gmail.com <IconArrow />
+          <a
+              href="mailto:envisionit.io@gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="gd-mail"
+            >envisionit.io@gmail.com <IconArrow />
           </a>
         </div>
       </section>

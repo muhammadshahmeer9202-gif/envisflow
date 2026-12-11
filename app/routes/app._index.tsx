@@ -522,7 +522,7 @@ export default function AppIndex() {
               CUSTOM CHECKOUT RULE V1.0 · SHOPIFY FUNCTIONS READY
             </span>
             <h1>
-              Welcome back, <span>{displayName}</span>
+              Welcome back, <span>Custom Checkout Rule</span>
             </h1>
             <p>
               Your checkout rules run natively on Shopify&apos;s WebAssembly infrastructure — delivering

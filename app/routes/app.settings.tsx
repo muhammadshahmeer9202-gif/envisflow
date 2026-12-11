@@ -417,7 +417,7 @@ export default function Settings() {
         <div className="st-id">
           <span className="st-avatar" style={{ overflow: "hidden", padding: 0 }}>
             <img
-              src="/logo.jpg"
+              src="/logo.png"
               alt="Custom Checkout Rule"
               style={{ width: "100%", height: "100%", objectFit: "cover", transform: "scale(1.22)" }}
             />

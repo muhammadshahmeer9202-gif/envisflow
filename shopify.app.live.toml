@@ -1,6 +1,7 @@
 application_url = "https://customcheckoutrule.envisionit.io"
 embedded = true
 name = "Custom Checkout Rule"
+handle = "custom-checkout-rule-app"
 client_id = "b1aef4e1e76e320bf9b3b41095fe6c4b"
 
 [webhooks]
